@@ -1,0 +1,3 @@
+B 0x9FF9 ===== LA CABECERA DE EDDY22.BIN =====
+D 0x9FF9 0xA000 cabecera  FE: para BLOAD. De A000 a C09A, y se ejecuta en C000
+F 0x9FF9 1,w3

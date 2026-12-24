@@ -1,0 +1,10 @@
+B 0xC000 ===== EL SECTOR DE ARRANQUE =====
+D 0xC000 0xC01E bpb  Los datos del disco: 512 bytes por sector, 2 sectores por cluster, 2 copias de la FAT de 3 sectores, 112 entradas de directorio y 1.440 sectores
+F 0xC000 3,8,w1,1,w1,1,w2,1,w4
+L 0xC01E arranca  La ROM del disco lo carga en 0xC000 y lo llama dos veces; la segunda, con acarreo
+C 0xC01E la primera vez no hace nada
+C 0xC01F al BASIC del disco, que busca AUTOEXEC.BAS. Este disco no lleva MSX-DOS
+D 0xC022 0xC080 relleno  A FF
+F 0xC022 32
+D 0xC080 0xC200 resto_pc  Un trozo de un programa de PC: es codigo de Intel 8086, no de Z80. Lo que habia en la memoria al formatear el disco
+F 0xC080 16

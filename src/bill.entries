@@ -1,0 +1,14 @@
+0xA000   # la direccion de ejecucion, y la del DEFUSR0 de BILL.BAS
+0xA00C   # copiado en H.CMD (A000-A009)
+0xA011   # y desde ahi
+!skip 0x0008 1    # rst 8 (SYNCHR): la letra que tiene que venir
+0xA053   # por donde vuelven todas (A049 lo mete en la pila)
+!tabla 0xA0E3 13   # las rutinas de las ordenes; la catorce, RES, es 0000
+0xB36E   # H.TIMI
+0xA59F   # H.CHPU
+# nadie las llama: completan familias de entradas que si se usan
+0xAF5C
+0xAFE0
+0xAFF4
+0xB049
+0xB23C

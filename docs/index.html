@@ -1,0 +1,99 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hal Game Collection Vol. 2 - commented disassembly</title>
+<style>
+:root{--tinta:#cfd0d4;--suave:#83868f;--fondo:#000;--panel:#0c0e13;--linea:#23262e;
+  --rojo:#ff897d;--cyan:#65dbef;--verde:#3eb849;--oro:#ded087}
+@media (prefers-color-scheme:light){:root{--tinta:#191a1e;--suave:#5a5d66;--fondo:#e9e7e1;
+  --panel:#f7f6f2;--linea:#d0cdc5;--rojo:#b23f34;--cyan:#1c6b7c;--verde:#2b7734;--oro:#8a7420}}
+:root[data-theme="dark"]{--tinta:#cfd0d4;--suave:#83868f;--fondo:#000;--panel:#0c0e13;
+  --linea:#23262e;--rojo:#ff897d;--cyan:#65dbef;--verde:#3eb849;--oro:#ded087}
+:root[data-theme="light"]{--tinta:#191a1e;--suave:#5a5d66;--fondo:#e9e7e1;--panel:#f7f6f2;
+  --linea:#d0cdc5;--rojo:#b23f34;--cyan:#1c6b7c;--verde:#2b7734;--oro:#8a7420}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tinta);padding:0 1.25rem 6rem;
+  font:15px/1.7 ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.w{max-width:1120px;margin:0 auto}
+.n{max-width:68ch}
+h1,h2,h3,h4{font-weight:400;text-wrap:balance}
+a{color:var(--cyan)}
+img{image-rendering:pixelated;max-width:100%;height:auto;display:block}
+header.top{display:flex;flex-direction:column;align-items:center;gap:1.5rem;
+  padding:4rem 0 2rem;text-align:center}
+header.top img{width:min(100%,642px)}
+.claim{max-width:60ch;color:var(--suave);font-size:1.05rem}
+.claim b{color:var(--tinta);font-weight:400}
+.ficha{display:flex;flex-wrap:wrap;justify-content:center;gap:0 1.5rem;width:100%;
+  font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);
+  border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);padding:.85rem 0}
+.ficha b{color:var(--rojo);font-weight:400}
+nav{display:flex;flex-wrap:wrap;gap:1.25rem;justify-content:center;padding:1.25rem 0;
+  font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+nav a{color:var(--suave);text-decoration:none;border-bottom:1px solid transparent}
+nav a:hover,nav a:focus{color:var(--tinta);border-bottom-color:var(--rojo)}
+nav.docs{border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);
+  margin-bottom:1rem}
+section{margin-top:4.5rem;scroll-margin-top:1rem}
+section>h2{font-size:1rem;letter-spacing:.1em;text-transform:uppercase;
+  border-left:3px solid var(--rojo);padding-left:.9rem;margin:0 0 1.5rem}
+.cifras{display:grid;gap:1px;background:var(--linea);border:1px solid var(--linea);
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.cifra{background:var(--panel);padding:1.1rem}
+.cifra b{display:block;font-size:1.7rem;color:var(--oro);font-weight:400;
+  font-variant-numeric:tabular-nums;line-height:1.2}
+.cifra span{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--suave)}
+.hall{border-top:1px solid var(--linea);padding-top:1.75rem;margin-top:2.5rem}
+.hall:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.hall h3{margin:0 0 .75rem;font-size:1.15rem;color:var(--rojo)}
+.hall h4{color:var(--oro);margin:1.5rem 0 .5rem;font-size:.95rem}
+.hall p{margin:0 0 1rem}
+pre.asm{background:var(--panel);border-left:2px solid var(--verde);margin:1.25rem 0;
+  padding:1rem 1.1rem;overflow-x:auto;font-size:13px;line-height:1.6;color:var(--tinta)}
+.par{display:grid;gap:1.25rem;grid-template-columns:1fr}
+@media(min-width:820px){.par{grid-template-columns:1fr 1fr}}
+.par figure{margin:0}
+table{border-collapse:collapse;width:100%;margin:1.25rem 0;font-size:13px;display:block;
+  overflow-x:auto}
+th,td{text-align:left;padding:.5rem .75rem;border-bottom:1px solid var(--linea)}
+th{color:var(--suave);font-weight:400;font-size:11px;letter-spacing:.07em;text-transform:uppercase}
+td.num{font-variant-numeric:tabular-nums;color:var(--oro)}
+.nivel{margin-top:2rem}
+.nivel h3{margin:0 0 .9rem;font-size:.95rem;letter-spacing:.06em;text-transform:uppercase}
+.nivel em{color:var(--cyan);font-style:normal}
+.sep{color:var(--suave);margin:0 .6rem}
+.rejilla{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.rejilla figure{margin:0;background:var(--panel);box-shadow:0 0 0 1px var(--linea)}
+.rejilla figcaption{display:flex;justify-content:space-between;padding:.45rem .65rem;
+  font-size:11px;color:var(--suave);border-top:1px solid var(--linea)}
+.dir{font-variant-numeric:tabular-nums;color:var(--verde)}
+footer{margin-top:5rem;padding-top:1.5rem;border-top:1px solid var(--linea);
+  color:var(--suave);font-size:12px}
+
+/* Aviso de trabajo en curso: tiene que verse antes que las cifras, porque un
+   100% mal leido hace mas dano que no ponerlo. */
+.aviso{background:#3a2a10;border-left:3px solid var(--oro);margin:1.5rem auto;
+  padding:1rem 1.2rem;max-width:900px;border-radius:4px}
+.aviso p{margin:0;color:var(--tinta);font-size:15px;line-height:1.65}
+.galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:1.5rem;margin:1.5rem 0}
+.galeria figure{margin:0}
+.galeria img{width:100%;height:auto;image-rendering:pixelated;
+  border:1px solid var(--linea);border-radius:3px}
+.galeria figcaption{color:var(--suave);font-size:13px;margin-top:.5rem}
+td audio{min-width:270px}
+audio{display:block;width:100%;max-width:640px;margin:.75rem 0 1.5rem}
+</style>
+<header class="top">
+  <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAwAAAAJACAIAAAC1zJYBAAAR3ElEQVR4nO3dbXLiyLaGUfuGhwKDKQbTg+meCz0YD8b3R8flVFs+unwIKdGz1q8KFYZNCiLe2DsyeT8cvt4AAEr+Z+sCAADWJgABADkCEACQIwABADkCEACQ8zG9dD4f16/j4nT6/HZFPb9Tzzz1zFPPPPXMG78euJ4OEACQIwABADkCEACQIwABADkCEACQIwABADkCEACQIwABADkCEACQIwABADkCEACQIwABADkCEACQIwABADkCEACQIwABADkCEACQIwABADkCEACQIwABADkCEACQIwABADkCEACQIwABADkCEACQIwABADkCEACQIwABADkCEACQIwABADkCEACQIwABADkCEACQIwABADkCEACQIwABADkCEACQIwABADkCEACQIwABADkCEACQ8344fG1dw798/vpj6xJgt45//7l1CQBD0AECAHIEIAAgRwACAHIEIAAgRwACAHI+ppfO5+P6dfzHX7+2fHWI2fb7fjp9frsyWj2jsT6vxf0amQ4QAJAjAAEAOT+MwPbmz/9+8tsfk0MXb3rwUgap8MEyBin1Js+7pwCMTQcIAMgRgACAnMAIjHlLDeAu/3X5q8s/pn81fTAArEgHCADIEYAAgBwBCADIEYAAgBwBCADIsQuMfblp5xoAVTpAAECOAAQA5BiBVS11/uHMMzsREYBR6QABADkCEACQIwABADkCEACQIwABADl2gcUstfnrmgfbDgbAqHSAAIAcAQgAyBGAAIAcAQgAyBGAAIAcAQgAyBGAAIAcAQgAyHEQYsPzzj+c/pcTEQEYng4QAJAjAAEAOUZgV5sZDAEAL0UHCADIEYAAgBwjsF1bavPXTY+55s9tBwNgUzpAAECOAAQA5AhAAECOAAQA5AhAAEDOD7vATqfP9eu4+Py16Zaf8oaj8nsP2/b7PjVaPaOxPq/F/RqZDhAAkCMAAQA5DkLco5vOPxyEExEBWJEOEACQIwABADk/jMDO5+P6dfzHX7+2fPUHf+tqcSsMfbZ9y6ZaW9v2+z7dIzNaPcBe6QABADkCEACQYxfYjty0+WuQYd90h9c128EA4DE6QABAjgAEAOQIQABAjgAEAOQIQABAjl1gV3vekX2jbW7qvNPR6rlwPiTAk+kAAQA5AhAAkGMEtms3nX+4wtjlmkMOrzkREQAeowMEAOQIQABAjgAEAOQIQABAjgAEAOTYBbZHo23+mnnRFbaDDXuooN1tANvRAQIAcgQgACBHAAIAcgQgACBHAAIAcuwCY+9stgJgQgcIAMgRgACAHCOwHRn//MOpNU9EBID/owMEAOQIQABAjgAEAOQIQABAjgAEAOS8Hw5f3y6dz8dNSvnH8a9fG7467Nvx7+8b6Lb9vp9On9+ujFYPsFc6QABAjgAEAOQIQABAjgAEAOQIQABAjgAEAOQIQABAjgAEAOT8cBDitj6dQwZPc9zylEGAgegAAQA5AhAAkCMAAQA5AhAAkCMAAQA5H9NL5/O2G0VsA4P1bPt9P52+f99HqwfYKx0gACBHAAIAcn4Ygb2Q9/f3f/7x9TXWcY4X41cIAEE6QABAjgAEAOS89giMJoNFAB6kAwQA5AhAAECOAAQA5AhAAECOAAQA5NgF9i+X7UXXuG8L0jUvcdMzL17zdI/VzEvc9ITXmD7hzJ8/uJjDLt0129xshQN4hA4QAJAjAAEAOUZgb2/3ThNu+qvFHzxIzTOPWarCpZ558cIefLAZFsCGdIAAgBwBCADIMQJ7e7tuz85SL/FCrql55jErrOqwFl+6mSsA3EEHCADIEYAAgBwjsLe3h7cF8SOrCsCwdIAAgBwBCADIMQJbic07K9vHgtv8BfAkOkAAQI4ABADk7GQEdtPWoekQYc2DEK95iZuO0XvwvT/P81b1mmde/IRGsyeAPdEBAgByBCAAIOe1R2CLTyVWeMJXrHm0J1zqmYd9p9PZnAEcwLJ0gACAHAEIAMh57REY7JKBF8Cz6QABADkCEACQM9wI7Hj8fuV8nlxa0en0+e2Ken6nnnmj1fP29r0egCYdIAAgRwACAHIEIAAgRwACAHIEIAAg5/1wcOQaANCiAwQA5AhAAECOAAQA5AhAAECOAAQA5PzwW2B+O+l36pmnnnnj1wPQpAMEAOQIQABAjgAEAOQIQABAjgAEAOQIQABAjgAEAOQIQABAjgAEAOQIQABAjgAEAOQIQABAjgAEAOQIQABAjgAEAOQIQABAjgAEAOQIQABAjgAEAOQIQABAjgAEAOQIQABAjgAEAOQIQABAjgAEAOQIQABAjgAEAOQIQABAjgAEAOQIQABAjgAEAOQIQABAjgAEAOQIQABAjgAEAOQIQABAjgAEAOQIQABAjgAEAOQIQABAjgAEAOS8Hw5fW9cAALAqHSAAIEcAAgByBCAAIEcAAgByBCAAIOdjeul8Pq5fx8Xp9Pntinp+p55549fDPPcLWIcOEACQIwABADkCEACQIwABADkCEACQIwABADkCEACQIwABADkCEACQIwABADkCEACQIwABADkCEACQIwABADkCEACQIwABADkCEACQIwABADkCEACQIwABADkCEACQIwABADkCEACQIwABADkCEACQIwABADkCEACQIwABADkCEACQIwABADkCEACQIwABADkCEACQIwABADkCEACQIwABADkCEACQIwABADkCEACQIwABADkCEACQ8344fG1dAwDAqnSAAIAcAQgAyBGAAIAcAQgAyBGAAICcj+ml8/m4fh0Xp9Pntyvq+Z165qln3rQegCYdIAAgRwACAHIEIAAgRwACAHIEIAAgRwACAHIEIAAgRwACAHIEIAAgRwACAHIEIAAgRwACAHIEIAAgRwACAHIEIAAgRwACAHIEIAAgRwACAHIEIAAgRwACAHIEIAAgRwACAHIEIAAgRwACAHIEIAAgRwACAHIEIAAgRwACAHIEIAAgRwACAHIEIAAgRwACAHIEIAAgRwACAHIEIAAgRwACAHIEIAAgRwACAHIEIAAgRwACAHIEIAAg5/1w+Nq6BgCAVekAAQA5AhAAkCMAAQA5AhAAkCMAAQA5H9NL5/Nx/TouTqfPb1fU8zv1zJvWAwBTOkAAQI4ABADkCEAAQI4ABADkCEAAQI4ABADkCEAAQI4ABADkCEAAQI4ABADkCEAAQI4ABADkCEAAQI4ABADkCEAAQI4ABADkCEAAQM7H1gVAy+fn9yvH4///XwAsSwcIAMgRgACAHCMwuM3ig6rpE07/ax+zMDO+l+A2EaEDBADkCEAAQI4RGKzqmj1fM0MxXp0B04+u+cwHF8qyPJUOEACQIwABADlGYMBzrTnRW+G1ghOH+1Z18YUyPfyRZbmbDhAAkCMAAQA5RmDwqKXGLjs79nDG7t/gK9p27+HMR6K8KdKyPJUOEACQIwABADlGYHAVDeeXsMLOo46bFvN5C7X4b+3tYwK71LvY6/pcQwcIAMgRgACAHCMwuNODA4Ld95nLw6M1PfjR2vY2jf9bV0utz+6/769IBwgAyBGAAIAcIzCYM9ocZ6ae8Xvs41fY8UIfpOD4mHXoAAEAOQIQAJDzwwjsdBqr6a+eeep5hhcaEFysMK173ns35rjVfbd78Q/2g5+65/3W1ba7t0YbnU+NX+EKdIAAgBwBCADIsQsMrjLIRGZaxmit7KXquTzPICs/vvsWavHlXeoJBylstO/X8wS/aDpAAECOAAQA5PwwAjuft2yETfcQjVYPBUt1g196Z9ZSrqnw8pjOxOE+z9t1tWYZzzNsYYOwPr/TAQIAcgQgACDHLjBY1fgTqxXc1Ie3HextmJM5Bylj6nmF7WPv2LA3bls6QABAjgAEAOQYgcHyRmuAr2DmLQdXYymDTC4GKWNq2MIGYX3m6QABADkCEACQYwQGj7pmxLOzhvNSU62ZZZm+xDXbwV563DbIB2mQMqY2KeyFPlHD3rhh6QABADkCEACQYwQGt7mpJV5uOC91AN0LzSDus+3kYpDP8yC/cTYs6/MMOkAAQI4ABADkGIHBYjp95mHf6bCF3WSQdzFIGVNrFjbsIsx4xZo3oQMEAOQIQABAjhEY3EZ7eWU7W/DR3s4g9QxSxrCszzPoAAEAOQIQAJAjAAEAOQIQAJAjAAEAOQIQAJAjAAEAOQIQAJAjAAEAOQIQAJAjAAEAOQIQAJAjAAEAOQIQAJAjAAEAOQIQAJAjAAEAOQIQAJAjAAEAOQIQAJAjAAEAOQIQAJAjAAEAOe+Hw9fWNQCwsV+ff1z/4L+Pfz6vEliHDhAAkCMAAQA5H1sXAAAv46ZZ4YWh4YB0gACAHAEIAMj5YRfY+XzcpJR/nE6f366o53fTegCeajr0CQ507pt8TQWXblg6QABAjgAEAOTYBQYAP5uZfF0zzJr++eWKWdjmdIAAgBwBCADIMQIDdujBX7Za84exHKz3Wm5a+cuDl9pExoJ0gACAHAEIAMgxAgPYwIMzEZuJ4EE6QABAjgAEAOQYgQE7dM3Grpnh0czmneft+XKw3oA22eLHOnSAAIAcAQgAyDECA6JmhkdrTi4crLc/Dw46WYcOEACQIwABADlGYEDCg8Mjkwv+m2s+UT4/A9IBAgByBCAAIMcIDABuZvL16nSAAIAcAQgAyDECA+ocKsj1HHK4GzpAAECOAAQA5BiBAS03nYhoqLGV6d3Z9l6YfO2PDhAAkCMAAQA5RmAAW7rMVq6ZpOx+w9rMG7xpoVZwUxmjTfR40wECAIIEIAAgxwgMiJrZDva88cTMi9433nqw1PtetLOBbvczxzIdIAAgRwACAHKMwAA2cNN5jDN/vjObzCXvYzr26nSAAIAcAQgAyDECA+q2na2UX33GsIWxGzpAAECOAAQA5LwfDl9b1wAAsCodIAAgRwACAHIEIAAgRwACAHIEIAAg54eDEM/n4/p1XJxOn9+ujFbPaKwPANxKBwgAyBGAAIAcAQgAyBGAAIAcAQgAyBGAAIAcAQgAyBGAAIAcAQgAyBGAAIAcAQgAyBGAAIAcAQgAyBGAAIAcAQgAyBGAAIAcAQgAyBGAAIAcAQgAyBGAAICcj60LgOc6n/980jOfTn88u4zLSzz45zdZasX2uj6j2eR+Lf7qUyvcnWnxa34kXuiLdp/xv186QABAjgAEAOQYgcGdLs3k8Tu911izN87jdn+/dvb9utj9jXshOkAAQI4ABADkvB8OX98unc/HTUr5x+n0+e3KaPWMxvrc6sGtHzMd7AefZ80/n3mem55wqdW45pk3WZ/RDHu/Zl5ik+/XfS+x+Gtd86Iv/UVb/HnWpAMEAOQIQABAjl1gcJsHD98b302N692vxvh2dr/Gr3ApO7txr0gHCADIEYAAgBwjMAB4ip1NrGa2eo2/52tKBwgAyBGAAIAcIzC4zc562lP3HWj2ig3wfdjZ/Xre9+umZ37eL5E9+ITD3rhXpAMEAOQIQABAjhEYPNp1f+mm9DUHrN20Ps9bjd0PH6/xQvfrYtjv1/SZfcbeSougAwQA5AhAAEDODyOw0+lz/TpmjFbPaKzPVl568jW11Djgedtn+N3u79dS9Tw40Bl2fXicDhAAkCMAAQA5doFBurm91I/7TJ9n8dnBg/Xswwvdr4thv197/ZA8aOZ+7WzFdIAAgBwBCADI+WEEdj4f16/jwp4meEXXHNDHONyvrTw4arzvp9/4kQ4QAJAjAAEAOXaBAf/i5LfX4n79aGa0d81CLbVLbmejxps2iI3/gdQBAgByBCAAIMcIDEZxTY99zUb6TT3/fXT4X5r7NW+00ZX7tTkdIAAgRwACAHLeD4evb5cchMiePNg6XmEjw7YVPq+1vsJPdz04pxh/l8rUIPfrYpDv11IfgBU+SEvdwU3u103G/37pAAEAOQIQAJBjFxhs7L45zvPay8G50ktzv16L+zUOHSAAIEcAAgBy7AIDAHJ0gACAHAEIAMgRgACAHAEIAMgRgACAHAEIAMgRgACAHAEIAMgRgACAHAEIAMgRgACAHAEIAMgRgACAHAEIAMgRgACAHAEIAMgRgACAHAEIAMgRgACAHAEIAMgRgACAHAEIAMgRgACAHAEIAMgRgACAHAEIAMj5X3OM0SyoviGgAAAAAElFTkSuQmCC" alt="Hal Game Collection Vol. 2">
+  <p class="claim">A floppy disk with three cartridges and a drawing program. How HAL <b>put its own ROMs into RAM</b>, byte by byte: the Roller Ball trap it had to take apart, and the bug that surfaced when it did. And what it left in the free sectors: <b>an earlier menu with an option that does not exist</b> and a piece of its PC's directory.</p>
+  <p class="ficha">HAL Laboratory - <b>1990</b> - <b>720 KB</b> floppy disk - <b>MSX2</b> - Dump <b>ed880b0b...</b></p>
+</header>
+<p class="ficha" style="border:1px solid var(--oro);padding:.8em 1em;margin:1.5em 0">
+<b>There are no screenshots from another emulator here.</b> Every picture comes from <b>reading the disk</b> or <b>booting it</b> on an MSX2 written for it. The two cartridges with a site of their own and Eddy II are not disassembled here.</p>
+<nav><a href="THE-DISK.html">The disk</a><a href="THE-PROGRAMS.html">The programs</a><a href="THE-BASIC.html">The BASIC</a><a href="THE-TEXTS.html">The texts</a><span style="opacity:.35">|</span><a href="WHAT-WAS-LEFT.html">What was left</a><a href="SECRETS-AND-BUGS.html">Secrets and bugs</a><span style="opacity:.35">|</span><a href="UNDER-THE-HOOD.html">Under the hood</a><a href="es/" style="margin-left:auto;color:var(--oro)">En castellano</a></nav>
+<section id="numbers">
+  <h2>The disk in numbers</h2>
+  <div class="cifras"><div class="cifra"><b>100%</b><span>of the disk explained</span></div><div class="cifra"><b>503</b><span>routines and labels</span></div><div class="cifra"><b>51.5%</b><span>of the listing commented</span></div><div class="cifra"><b>8,217</b><span>bytes of code</span></div><div class="cifra"><b>54,263</b><span>bytes of data and leftovers</span></div><div class="cifra"><b>0</b><span>bytes unidentified</span></div></div>
+</section>
+<section id="pages"><h2>What is inside</h2><div class="hall"><h3>The disk</h3><ul><li><a href="THE-DISK.html">The disk</a>: starting it, the menu and the four programs.</li><li><a href="THE-PROGRAMS.html">The programs</a>: what changed in each one to leave its cartridge.</li><li><a href="THE-BASIC.html">The BASIC</a>: the start-up and the billiards, line by line.</li><li><a href="THE-TEXTS.html">The texts</a>: the title, the menu and the billiards, translated.</li></ul></div><div class="hall"><h3>Curiosities</h3><ul><li><a href="WHAT-WAS-LEFT.html">What was left</a>: deleted files, earlier versions and HAL's PC.</li><li><a href="SECRETS-AND-BUGS.html">Secrets and bugs</a>: the trap, the missing ret and a music engine for one beep.</li></ul></div><div class="hall"><h3>Under the hood</h3><ul><li><a href="UNDER-THE-HOOD.html">Under the hood</a>: rebuilding the disk, the parts and the tools.</li></ul></div></section>
+<footer><p>This is documentation and preservation work: the code and artwork still belong to their authors and to HAL Laboratory, and the disk image is not distributed.</p></footer>

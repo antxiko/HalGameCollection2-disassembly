@@ -1,0 +1,31 @@
+B 0x0200 ===== LAS TABLAS DEL DISCO: SECTORES 1 A 13 =====
+D 0x0200 0x0800 fat  La tabla de asignacion: 12 bits por cluster, y dice cual es el siguiente
+F 0x0200 24
+D 0x0800 0x0E00 fat_copia  La copia, identica
+F 0x0800 24
+D 0x0E00 0x0E20 e_00  BALL.BIN: 16432 bytes desde el cluster 77; 1989-12-06 13:44:16; atributo 20: escrito en un PC
+F 0x0E00 32
+D 0x0E20 0x0E40 e_01  TITLE.BIN: 10257 bytes desde el cluster 5; 1990-01-09 14:05:34; atributo 20: escrito en un PC
+F 0x0E20 32
+D 0x0E40 0x0E60 e_02  BILL.BIN: 5459 bytes desde el cluster 13; 1989-12-12 13:18:40; atributo 20: escrito en un PC
+F 0x0E40 32
+D 0x0E60 0x0E80 e_03  HP1.BIN: 16516 bytes desde el cluster 2; 1989-12-27 15:16:24; atributo 20: escrito en un PC
+F 0x0E60 32
+D 0x0E80 0x0EA0 e_04  BILL.BAK: 3837 bytes desde el cluster 20; 1989-12-12 13:18:04; atributo 20: escrito en un PC
+F 0x0E80 32
+D 0x0EA0 0x0EC0 e_05  EDDY2.BIN: 16546 bytes desde el cluster 24; 1989-12-14 10:12:00; atributo 20: escrito en un PC
+F 0x0EA0 32
+D 0x0EC0 0x0EE0 e_06  EDDY22.BIN: 8354 bytes desde el cluster 33; 1989-12-12 15:24:32; atributo 20: escrito en un PC
+F 0x0EC0 32
+D 0x0EE0 0x0F00 e_07  ?UTOEXEC.BAK (BORRADO): 567 bytes desde el cluster 3; 1989-12-14 10:46:04; atributo 20: escrito en un PC
+F 0x0EE0 32
+D 0x0F00 0x0F20 e_08  HP2.BIN: 16416 bytes desde el cluster 57; 1989-12-12 16:11:50; atributo 20: escrito en un PC
+F 0x0F00 32
+D 0x0F20 0x0F40 e_09  BILL.BAS: 2769 bytes desde el cluster 4; 2069-03-09 20:10:54; atributo 0: escrito en un MSX
+F 0x0F20 32
+D 0x0F40 0x0F60 e_10  AUTOEXEC.BAS: 338 bytes desde el cluster 3; 2069-03-09 20:25:34; atributo 0: escrito en un MSX
+F 0x0F40 32
+D 0x0F60 0x0F80 e_11  AUTOEXEC.BAK: 586 bytes desde el cluster 94; 2069-03-09 20:20:58; atributo 0: escrito en un MSX
+F 0x0F60 32
+D 0x0F80 0x1C00 e_libres  Entradas sin usar
+F 0x0F80 32

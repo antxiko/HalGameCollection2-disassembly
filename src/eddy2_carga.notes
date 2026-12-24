@@ -1,0 +1,41 @@
+B 0xD000 ===== EL CARGADOR =====
+B 0xD000 Los ultimos bytes del fichero. BLOAD deja 16 KB en 0x9000 y ejecuta esto: busca una ranura con RAM en 0x4000 y los pone ahi, donde los veria un cartucho.
+L 0xD000 busca_ram  Las cuatro ranuras, y las subranuras de las que tengan
+C 0xD000 cuatro ranuras, desde la 0
+C 0xD003 EXPTBL: con el bit 7, dividida en subranuras
+L 0xD006 ranura
+C 0xD008 esta dividida
+C 0xD00B hay RAM en 0x4000?
+C 0xD00E si
+L 0xD012 subranuras
+C 0xD013 el bit 7: ranura dividida
+C 0xD016 cuatro subranuras
+L 0xD019 subranura
+C 0xD019 hay RAM en 0x4000?
+C 0xD01F la siguiente
+L 0xD025 ranura_mas
+C 0xD029 sin RAM: se vuelve sin mas
+L 0xD02A encontrada
+C 0xD02C la RAM, en 0x4000
+C 0xD032 lo cargado
+C 0xD035 a su sitio
+C 0xD03B copiado
+C 0xD03D el INIT de su cabecera
+C 0xD040 a preparar el programa
+C 0xD043 la ranura 0, otra vez en 0x4000: es el BASIC
+C 0xD04E SLTATR tiene cuatro bytes por subranura: la ranura, por 16
+C 0xD057 mas la subranura, por 4
+C 0xD05D SLTATR, la pagina 1
+C 0xD062 el bit 5: ahi hay ordenes de CALL
+C 0xD065 y vuelve al BASIC, que ya entiende _EDDY2
+L 0xD066 a_hl  Un `call (hl)`
+L 0xD067 hay_ram  Z si en la ranura C hay RAM en 0x4000: cambia un byte y lo vuelve a poner
+C 0xD06B lo que hay
+C 0xD06E al reves
+C 0xD071 escrito
+C 0xD074 y leido otra vez
+C 0xD078 es lo mismo?
+C 0xD07B como estaba
+L 0xD086 lee  El byte de 0x4000 de la ranura C
+L 0xD090 escribe  E, en 0x4000 de la ranura C
+D 0xD09A 0xD09B final  Un byte de mas

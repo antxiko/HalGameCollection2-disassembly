@@ -1,0 +1,3 @@
+B 0x8009 ===== LA CABECERA DE BALL.BIN =====
+D 0x8009 0x8010 cabecera  FE: para BLOAD. De 8010 a C038, y se ejecuta en 8010
+F 0x8009 1,w3

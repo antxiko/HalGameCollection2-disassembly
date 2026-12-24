@@ -1,0 +1,1 @@
+0xC01E   # la ROM del disco carga este sector en 0xC000 y llama aqui dos veces: sin acarreo y con el

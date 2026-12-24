@@ -1,0 +1,11 @@
+B 0xD000 ===== EL SEGUNDO CARGADOR, Y EL ARRANQUE =====
+B 0xD000 Los ultimos bytes de HP2.BIN. La segunda mitad del cartucho va a 0x8000, donde siempre hay RAM; y ya se puede jugar.
+L 0xD000 arranca  Pone la segunda mitad en su sitio y salta al juego. No vuelve
+C 0xD000 los 16 KB
+C 0xD003 a su sitio: encima del programa en BASIC, que ya no hace falta
+C 0xD009 copiados
+C 0xD00B la ranura que encontro HP1.BIN
+C 0xD00E la primera mitad, en 0x4000
+C 0xD014 el INIT que habia en la cabecera del cartucho
+C 0xD017 a jugar
+D 0xD018 0xD019 final  Un byte de mas

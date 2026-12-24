@@ -1,0 +1,16 @@
+0xA000   # la direccion de ejecucion del fichero, y la del DEFUSR0 de AUTOEXEC.BAS
+!skip 0xA0C2 2    # donde escribir: columna y fila, pegadas detras del call
+!skip 0xA46E 0f   # el texto, en casillas, hasta el 0xFF
+0xB797   # H.KEYI: A028-A031 escriben F1 C3 97 B7 (pop af; jp B797) en 0xFD9A
+0xB92D   # H.TIMI: B8A4-B8AC escriben C3 2D B9 en 0xFD9F
+!tabla 0xBB59 5   # las cinco ordenes de un instrumento (BB58)
+!tabla 0xBDA6 5   # los cinco golpes de bateria (BDA5)
+# nadie las llama: ni call, ni jp, ni jr, ni su direccion en ningun dato. Completan familias de entradas que si se usan
+0xA05C
+0xA104
+0xA2D3
+0xA336
+0xA47E
+0xA48C
+0xA49D
+!skip 0x0030 3    # rst 30 (CALLF): la ranura y la direccion van detras

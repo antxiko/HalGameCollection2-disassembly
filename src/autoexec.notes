@@ -1,0 +1,36 @@
+B 0x8000 ===== AUTOEXEC.BAS =====
+B 0x8000 Cada linea: donde empieza la siguiente, su numero, los tokens y un 0.
+D 0x8000 0x8001 marca  FF: un programa en BASIC, guardado en tokens
+F 0x8000 1
+D 0x8001 0x801D l_10  10 ON STOP GOSUB 20:ON ERROR GOTO 30:STOP ON  --  CTRL+STOP y los errores vuelven a cargar el menú: no hay manera de parar el programa
+F 0x8001 20
+D 0x801D 0x8055 l_20  20 BLOAD "TITLE.BIN":DEF USR 0=&HA000:A= USR 0(0):ON A GOTO 40,70,100,130  --  El menú. Devuelve de 1 a 4
+F 0x801D 20
+D 0x8055 0x805F l_30  30 RESUME 20  --  Tras un error (el disco fuera, por ejemplo), otra vez
+F 0x8055 20
+D 0x805F 0x8077 l_40  40 ON STOP GOSUB 50:ON ERROR GOTO 60  --  Hole in One Professional. Desde aquí, lo que se reintenta es su carga
+F 0x805F 20
+D 0x8077 0x8097 l_50  50 BLOAD "HP1.BIN",R:BLOAD "HP2.BIN",R  --  El primero busca RAM y vuelve; el segundo arranca el juego
+F 0x8077 20
+D 0x8097 0x80A1 l_60  60 RESUME 50
+F 0x8097 20
+D 0x80A1 0x80B9 l_70  70 ON STOP GOSUB 80:ON ERROR GOTO 90  --  Super Billiards
+F 0x80A1 20
+D 0x80B9 0x80CA l_80  80 RUN "BILL.BAS"  --  Es otro programa en BASIC
+F 0x80B9 20
+D 0x80CA 0x80D4 l_90  90 RESUME 80
+F 0x80CA 20
+D 0x80D4 0x80EC l_100  100 ON STOP GOSUB 110:ON ERROR GOTO 120  --  Roller Ball
+F 0x80D4 20
+D 0x80EC 0x80FF l_110  110 BLOAD "BALL.BIN",R  --  Se carga donde va el cartucho y arranca
+F 0x80EC 20
+D 0x80FF 0x8109 l_120  120 RESUME 110
+F 0x80FF 20
+D 0x8109 0x8121 l_130  130 ON STOP GOSUB 140:ON ERROR GOTO 150  --  Eddy II
+F 0x8109 20
+D 0x8121 0x8146 l_140  140 CLEAR 400,&HE3FF:BLOAD "EDDY2.BIN",R:_EDDY2  --  Aparta memoria, lo copia a la RAM de debajo del BASIC y lo llama como a un cartucho
+F 0x8121 20
+D 0x8146 0x8150 l_150  150 RESUME 140
+F 0x8146 20
+D 0x8150 0x8152 fin  0000: se acabo el programa
+F 0x8150 20

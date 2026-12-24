@@ -1,0 +1,34 @@
+B 0x0000 ===== LO QUE HAY DETRAS DE CADA FICHERO =====
+B 0x0000 Un fichero ocupa clusteres enteros de 1.024 bytes; esto es lo que queda del ultimo.
+D 0x0000 0x02AE s_autoexec_bas  AUTOEXEC.BAS, hasta el final del cluster. Texto: dos AUTOEXEC anteriores, uno encima de otro
+F 0x0000 16
+D 0x02AE 0x035B s_bill_bin  BILL.BIN, el resto de su ultimo sector. La memoria del PC: el final de un programa en ensamblador ("T RET", "ALL_END") y una tabla de asignacion de 12 bits
+F 0x02AE 16
+D 0x035B 0x055B s2_bill_bin  BILL.BIN, el sector siguiente. A E5: sin escribir
+F 0x035B 16
+D 0x055B 0x065E s_bill_bak  BILL.BAK, hasta el final del cluster. Ceros
+F 0x055B 16
+D 0x065E 0x07BC s_eddy22_bin  EDDY22.BIN, el resto de su ultimo sector. La memoria del PC: un trozo de su directorio raiz
+F 0x065E 16
+D 0x07BC 0x09BC s2_eddy22_bin  EDDY22.BIN, el sector siguiente. A E5: sin escribir
+F 0x07BC 16
+D 0x09BC 0x0B38 s_hp1_bin  HP1.BIN, el resto de su ultimo sector. Ceros
+F 0x09BC 16
+D 0x0B38 0x0D38 s2_hp1_bin  HP1.BIN, el sector siguiente. De otra copia del mismo fichero, de 0x3A00 en adelante
+F 0x0B38 16
+D 0x0D38 0x0F18 s_hp2_bin  HP2.BIN, el resto de su ultimo sector. La memoria del PC: su directorio raiz
+F 0x0D38 16
+D 0x0F18 0x1118 s2_hp2_bin  HP2.BIN, el sector siguiente. Ceros
+F 0x0F18 16
+D 0x1118 0x1507 s_title_bin  TITLE.BIN, hasta el final del cluster. La memoria del PC: un trozo de su directorio raiz, con trece ficheros borrados
+F 0x1118 16
+D 0x1507 0x18D7 s_ball_bin  BALL.BIN, hasta el final del cluster. La memoria del PC: una tabla de asignacion de 12 bits, y ceros
+F 0x1507 16
+D 0x18D7 0x1A8D s_autoexec_bak  AUTOEXEC.BAK, hasta el final del cluster. El final del propio texto, repetido
+F 0x18D7 16
+D 0x1A8D 0x1BBC s_bill_bas  BILL.BAS, hasta el final del cluster. El MSX repite aqui un trozo del propio programa
+F 0x1A8D 16
+D 0x1BBC 0x1D1A s_eddy2_bin  EDDY2.BIN, el resto de su ultimo sector. La memoria del PC: un trozo de su directorio raiz
+F 0x1BBC 16
+D 0x1D1A 0x1F1A s2_eddy2_bin  EDDY2.BIN, el sector siguiente. De un TITLE.BIN mas viejo, de 0x600 en adelante
+F 0x1D1A 16

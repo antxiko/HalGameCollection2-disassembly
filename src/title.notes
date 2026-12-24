@@ -1,0 +1,1161 @@
+D 0x9FF9 0xA000 cabecera  Lo que lee BLOAD: FE, desde A000, hasta C979 y se ejecuta en A000. El fichero acaba en C809: los 368 bytes que faltan son las variables de la musica
+F 0x9FF9 1,w3
+B 0xA000 ===== EL TITULO Y EL MENU =====
+B 0xA000 AUTOEXEC.BAS lo carga en A000 y lo llama con USR0. Devuelve un entero de 1 a 4: lo elegido. SCREEN 2, con todo escrito en casillas propias.
+B 0xA000 La memoria: C4F7, un cuadro ha pasado; C4FC, que teclas cuentan solo al pulsarlas; C4FD-C500, lo pulsado la vez anterior; C501, FF si no hay FM; C503, el parpadeo; C506 y C507, columna y fila; C809-C979, la musica.
+L 0xA000 principio  Lo que ejecuta USR0
+C 0xA001 todo a cero
+C 0xA00B FF: todas las teclas cuentan solo al pulsarlas
+C 0xA00F FF: no hay FM, solo el PSG
+C 0xA017 SCRMOD: SCREEN 2, para la BIOS
+C 0xA01C lo que habia en H.KEYI, guardado
+C 0xA028 estos cuatro bytes, F1 C3 97 B7, son codigo: `pop af` y `jp B797`
+C 0xA038 FF: la musica, callada
+D 0xA040 0xA044 keyi_de_antes  Los cuatro primeros bytes de H.KEYI
+F 0xA040 w2
+L 0xA044 pantalla_si  R#1: enciende la pantalla, con interrupciones
+L 0xA04B pantalla_no  R#1: la apaga
+L 0xA050 espera_cuadro  Espera a que la interrupcion escriba R#1
+C 0xA050 la interrupcion lo pondra a cero
+L 0xA05C pon_borde  No se usa: R#7, con el valor pegado detras del call
+C 0xA05C el valor va detras del call
+C 0xA062 R#7
+L 0xA069 esconde_sprites  Los 32 sprites, a la fila 200
+C 0xA072 200: por debajo de lo que se ve
+L 0xA080 pon_registros  SCREEN 2: los ocho primeros registros
+C 0xA085 los ocho valores
+C 0xA08D CALLF: la BIOS, en su ranura
+D 0xA08E 0xA091 callf_wrtvdp  Detras del rst 30: la ranura 0 y WRTVDP
+F 0xA08E 1,w1
+C 0xA093 el registro siguiente
+D 0xA097 0xA09F t_registros  R#0 a R#7: 02 22 06 FF 03 38 07 04. Dibujos en 0000, colores en 2000, casillas en 1800, sprites en 1C00 y 3800, borde azul
+L 0xA09F borra_casillas  La pantalla, llena de la casilla FF, que esta vacia
+L 0xA0AB a_vram  BC bytes desde DE a la VRAM HL
+C 0xA0B7 hasta que BC sea cero
+L 0xA0BF un_byte
+L 0xA0C2 en_sitio  Columna y fila, pegadas detras del call
+C 0xA0C2 HL = lo que hay detras del call
+L 0xA0CF casilla  La casilla A en la VRAM HL
+C 0xA0D4 una pausa para el chip de video
+L 0xA0DB llena  BC veces el byte A desde la VRAM HL
+L 0xA0F2 pon_direccion  La direccion de escribir de la VRAM
+C 0xA0F5 R#14: los 16 primeros KB
+C 0xA0FD y el bit de escribir
+L 0xA104 por_64  No se usa: HL por 64
+L 0xA105 por_32  HL por 32
+L 0xA10B mandos  El teclado o el mando 1. Bit 0, izquierda; 1, arriba; 2, derecha; 3, abajo; 4, espacio o boton
+C 0xA10C el teclado
+C 0xA110 y el mando
+B 0xA116 ===== EL TITULO =====
+L 0xA116 titulo
+C 0xA120 los dibujos
+C 0xA12C y sus colores
+C 0xA138 lo mismo en el segundo tercio de la pantalla
+C 0xA150 y en el tercero
+C 0xA168 azul sobre azul, las casillas 84 a A3 en los dos primeros tercios: ahi no se usa ninguna, y no se nota
+C 0xA179 la pantalla del titulo
+C 0xA188 a parpadear
+L 0xA193 titulo_espera  Hasta que se pulsa espacio o el boton
+C 0xA196 espacio o boton
+B 0xA1A0 ===== EL MENU =====
+C 0xA1A0 las casillas del menu, en los tres tercios
+C 0xA1C5 y todo en blanco
+C 0xA1D1 sin parpadeo
+C 0xA1DB columna 5, fila 1
+D 0xA1DE 0xA1E0 en_1  Columna 5, fila 1
+D 0xA1E3 0xA1EF texto_1  "SELECT GAME"
+D 0xA1F2 0xA1F4 en_2  Columna 8, fila 5
+D 0xA1F7 0xA201 texto_2  "ホール・イン・ワン"
+D 0xA204 0xA206 en_3  Columna 10, fila 8
+D 0xA209 0xA213 texto_3  "プロフェッショナル"
+D 0xA216 0xA218 en_4  Columna 8, fila 12
+D 0xA21B 0xA225 texto_4  "スーパービリヤード"
+D 0xA228 0xA22A en_5  Columna 8, fila 16
+D 0xA22D 0xA235 texto_5  "ローラーボール"
+D 0xA238 0xA23A en_6  Columna 8, fila 20
+D 0xA23D 0xA244 texto_6  "EDDY II"
+D 0xA247 0xA249 en_7  Columna 5, fila 5: donde empieza la mano
+C 0xA249 a elegir
+C 0xA24D callada
+D 0xA25B 0xA25D en_8  Columna 4, fila 10
+D 0xA260 0xA26D texto_7  "NOW LOADING!": lo que se ve mientras carga
+C 0xA271 fuera la musica de la interrupcion
+C 0xA274 H.KEYI, como estaba
+C 0xA282 de 1 a 4
+C 0xA283 VALTYP: lo que devuelve USR es un entero
+C 0xA28B DAC+2: el numero
+L 0xA28F prepara_mandos  A: que teclas cuentan solo al pulsarlas
+C 0xA297 CLIKSW: sin el ruido de las teclas
+C 0xA29A nada pulsado antes
+B 0xA2A8 ===== LOS MANDOS =====
+L 0xA2A8 mando_1  La palanca y los dos botones del mando 1
+C 0xA2AD la palanca, en ocho direcciones
+C 0xA2B0 en bits
+C 0xA2BA el primer boton
+C 0xA2C4 el segundo
+L 0xA2D3 mando_2  No se usa: el mando 2
+C 0xA2D8 la palanca
+C 0xA2DB en bits
+C 0xA2E5 el primer boton
+C 0xA2EF el segundo
+L 0xA2FE teclado  Los cursores, espacio, SHIFT y ESC
+C 0xA303 los cursores
+C 0xA306 en bits
+C 0xA30A la fila 8 del teclado
+C 0xA30F espacio
+C 0xA315 la fila 6
+C 0xA31A SHIFT
+C 0xA320 la fila 7
+C 0xA325 ESC
+L 0xA336 teclado_2  No se usa: un segundo jugador con F, T, G y V, y X y Z de botones
+C 0xA33B la fila 3 del teclado
+C 0xA340 F, izquierda
+C 0xA346 G, derecha
+C 0xA34C la fila 5
+C 0xA351 T, arriba
+C 0xA357 V, abajo
+C 0xA35D X, el primer boton
+C 0xA363 Z, el segundo
+C 0xA369 la fila 7
+C 0xA36E ESC
+L 0xA37F direccion_en_bits  La direccion A (0 a 8) en cuatro bits
+D 0xA388 0xA391 t_direcciones  Por direccion: izquierda 1, arriba 2, derecha 4, abajo 8
+F 0xA388 9
+L 0xA391 solo_al_pulsar  Las teclas de la mascara, solo la vez que se pulsan
+C 0xA392 lo que ha cambiado y esta pulsado
+C 0xA394 para la vez siguiente
+C 0xA395 la mascara
+C 0xA399 las otras, siempre
+L 0xA39F fila_teclado  La fila A del teclado
+L 0xA3AB boton  El boton A: 0, espacio; 1 a 4, los de los mandos. FF, pulsado
+L 0xA3B6 boton_mando
+C 0xA3B9 el estado del mando
+C 0xA3BF el primer boton
+C 0xA3C4 el segundo
+L 0xA3C6 boton_y
+L 0xA3C7 boton_fin
+C 0xA3C9 cero: pulsado, FF
+L 0xA3CB palanca  La direccion: A = 0, los cursores; 1 y 2, los mandos
+L 0xA3DB palanca_mando
+L 0xA3E1 palanca_tabla
+L 0xA3E9 lee_mando  El mando A (0 o 1), por el PSG
+C 0xA3EB el registro 15 elige cual
+L 0xA3F9 lee_mando_2
+L 0xA3FD lee_mando_ya
+L 0xA404 fila_8  Los cursores y el espacio
+L 0xA411 psg_14  Lee el registro 14
+L 0xA413 psg_lee  Lee el registro A
+D 0xA418 0xA428 t_palanca  Del mando a la direccion, de 0 a 8
+D 0xA428 0xA438 t_cursores  De los cursores a la direccion
+B 0xA438 ===== ESCRIBIR =====
+L 0xA438 letra  Una letra: cuatro casillas, dos por dos, desde la 4 veces A
+C 0xA440 la fila, por 32
+C 0xA443 y la columna
+C 0xA44E por cuatro: su primera casilla
+C 0xA450 arriba a la izquierda
+C 0xA455 arriba a la derecha
+C 0xA458 la fila de abajo
+C 0xA465 dos columnas mas alla
+L 0xA46E texto  Lo que hay detras del call, hasta FF
+L 0xA470 texto_sigue
+C 0xA472 el final
+L 0xA479 texto_letra
+L 0xA47E texto_en  No se usa: fila y columna, y el texto detras
+L 0xA48C cifras  No se usa: igual, hasta 0 y sumando 30
+L 0xA48E cifras_sigue
+L 0xA496 cifras_letra
+L 0xA49D cifras_en  No se usa: fila y columna, y luego igual
+D 0xA4AB 0xA4AF t_filas  La fila de cada juego en el menu
+B 0xA4AF ===== ELEGIR =====
+L 0xA4AF elige  La mano, arriba y abajo. Devuelve en A el juego, de 0 a 3
+C 0xA4B2 D, el juego; E, el ultimo
+C 0xA4B9 la mano
+L 0xA4BE elige_espera
+C 0xA4C1 nada pulsado?
+C 0xA4C4 arriba
+C 0xA4C8 abajo
+C 0xA4CC espacio o boton
+L 0xA4D5 elige_nada
+L 0xA4D7 elige_arriba
+C 0xA4D8 ya es el primero?
+C 0xA4E0 el pitido
+C 0xA4E5 el de encima
+L 0xA4E9 elige_vuelve
+L 0xA4EB elige_abajo
+C 0xA4EC ya es el ultimo?
+C 0xA4F3 el pitido
+C 0xA4F8 el de debajo
+L 0xA4FC elige_vuelve_2
+L 0xA4FE mueve_mano  Borra la mano y la pinta en la fila del juego D
+C 0xA4FE un hueco encima de la mano de antes
+C 0xA512 la mano
+D 0xA517 0xAA37 dibujos_titulo  Las casillas del titulo, de la 0 a la A3
+F 0xA517 8
+D 0xAA37 0xAF57 colores_titulo  Y sus colores
+F 0xAA37 8
+D 0xAF57 0xB257 pantalla_titulo  La pantalla del titulo: 24 filas de 32 casillas
+F 0xAF57 32
+D 0xB257 0xB797 dibujos_menu  Las letras del menu: 42 dibujos de dos por dos casillas
+F 0xB257 8
+B 0xB797 ===== LA INTERRUPCION =====
+L 0xB797 interrupcion  H.KEYI. Quita la direccion de vuelta a la BIOS y termina ella misma
+C 0xB798 el registro de estado
+C 0xB79C ha terminado de pintar la pantalla?
+C 0xB7A5 sin interrupciones hasta acabar
+C 0xB7B1 H.TIMI: la musica
+C 0xB7B4 0: no pasa sola de una cancion a otra
+C 0xB7BA ha acabado la que sonaba?
+C 0xB7C7 a la siguiente, y de la sexta a la primera
+L 0xB7CE cancion_siguiente
+L 0xB7D1 int_parpadeo
+C 0xB7D1 parpadea?
+C 0xB7DE otra vez con interrupciones
+C 0xB7EB ha pasado un cuadro
+L 0xB7EE int_vuelve  Lo que haria la BIOS: devuelve los registros y vuelve al programa
+C 0xB7FD el parpadeo
+L 0xB7FD parpadea  "PUSH SPACE": medio segundo si y medio no
+C 0xB802 a los 30 cuadros, se borra
+C 0xB806 a los 60, se pinta
+L 0xB80B push_si
+C 0xB80F fila 21, columna 10
+C 0xB818 BIOS LDIRVM
+C 0xB81B la fila de debajo
+L 0xB827 push_no
+C 0xB82F BIOS FILVRM
+D 0xB83D 0xB851 push_arriba  "PUSH SPACE", la fila de arriba
+F 0xB83D 20
+D 0xB851 0xB865 push_abajo  Y la de abajo
+F 0xB851 20
+B 0xB865 ===== LA MUSICA =====
+B 0xB865 Un motor para diez voces y dos chips: de la 0 a la 6, la musica, en el FM (MSX-MUSIC) o, si C501 vale FF, las tres primeras en el PSG; de la 7 a la 9, los efectos, en el PSG. Aqui solo toca un pitido: el FM no se usa nunca.
+B 0xB865 Cada voz tiene su byte en cada una de las tablas de diez: C81A, el instrumento; C824, el volumen; C82E, los semitonos que se suman; C842, el canal del chip; C8A6, si esta callada, y las de los cuatro efectos (volumen, vibrato, caida y temblor), que son C874-C964.
+L 0xB865 fm_guarda  El valor E en el registro D del FM, mas el canal; y una copia
+C 0xB868 el canal
+C 0xB86F las copias
+C 0xB874 el registro
+C 0xB877 y el valor
+L 0xB87D fm_copia  La copia del registro D
+L 0xB88E fm_pon  El valor E en el registro A del FM
+L 0xB896 toca  La orden A, para la interrupcion: de 80 en adelante, una cancion; de 1 a 7F, un efecto; FF, silencio
+L 0xB8A0 musica_pon  Limpia la memoria y se pone en H.TIMI
+C 0xB8AA `jp B92D` en H.TIMI
+L 0xB8B1 musica_limpia
+L 0xB8BF musica_quita  H.TIMI, con un `ret`
+L 0xB8C7 lee_partitura  El byte siguiente de la pista (C975: 0, musica; 1, efecto)
+C 0xB8D2 donde esta su puntero
+C 0xB8DA uno mas alla
+L 0xB8E0 canal  El canal del chip de esta voz
+L 0xB8E3 de_la_voz  El byte de esta voz en la tabla HL
+L 0xB8F0 de_la_voz_2  Los dos bytes de esta voz en la tabla HL
+L 0xB902 a_la_voz  Guarda A en la tabla HL
+L 0xB90F a_la_voz_2  Guarda BC en la tabla HL
+L 0xB921 uno_mas
+L 0xB927 uno_menos
+L 0xB92D musica  H.TIMI: la orden que haya, y un paso
+C 0xB932 la orden se da una vez
+L 0xB939 musica_paso
+C 0xB93C FF: silencio
+C 0xB941 una cancion o un efecto
+C 0xB944 suena?
+C 0xB94A 0: al acabar no empieza otra vez
+L 0xB965 musica_sigue
+C 0xB968 los efectos de cada voz
+L 0xB96B musica_sale
+L 0xB96F musica_calla  Las dos pistas
+C 0xB973 la musica
+C 0xB97B y el efecto
+L 0xB985 empieza  La orden A
+C 0xB985 80 en adelante, una cancion
+C 0xB98E la tabla de canciones
+C 0xB995 la pista del efecto
+C 0xB99D suena un efecto
+C 0xB9A6 el paso de siempre, 50
+C 0xB9AC las voces 7, 8 y 9
+L 0xB9B1 empieza_voz
+L 0xB9BE empieza_cancion
+C 0xB9C7 la tabla de canciones
+C 0xB9CE la pista
+C 0xB9D2 y donde vuelve a empezar
+C 0xB9DA suena la musica
+C 0xB9E3 el paso de siempre, 50
+C 0xB9E9 hay FM?
+C 0xB9F8 en marcha
+L 0xB9FB voces_limpias  Las voces de 0 a 6
+L 0xB9FF voces_limpias_una
+L 0xBA0C voz_limpia  Sin efectos y sin transportar
+L 0xBA16 bateria_si  El FM, con bateria
+C 0xBA16 el registro 0E: bateria puesta
+L 0xBA2C pistas  Avanza la del efecto y la de la musica
+L 0xBA3C pista_musica
+C 0xBA47 el paso: cada cuadro se resta
+C 0xBA51 la musica
+L 0xBA5D pista_efecto
+L 0xBA7B lee_ordenes  Hasta que haya que esperar
+C 0xBA7E FE: el final
+C 0xBA84 C0 en adelante, una orden
+C 0xBA8B la voz
+C 0xBA93 las del efecto van de la 7 a la 9
+L 0xBA95 lee_nota
+C 0xBA9C 3F: callar esta voz
+C 0xBAA1 mas 24 semitonos
+C 0xBAA7 y los de la voz
+L 0xBAB0 orden
+C 0xBAB3 C0: esperar
+C 0xBAB5 F1: el paso
+C 0xBAB9 F2: el instrumento
+C 0xBABD de F3 a FA, un byte en una tabla
+D 0xBAD0 0xBAE0 t_tablas  De la F3 a la FA: volumen, semitonos y otras seis
+F 0xBAD0 w4
+L 0xBAE0 orden_espera  Lo que hay que esperar, por 64
+L 0xBAF0 orden_paso  Cuanto se resta en cada cuadro
+L 0xBAFB orden_paso_ya
+L 0xBB07 orden_instrumento
+C 0xBB13 hay FM?
+L 0xBB1C valor_de_voz  La voz y su valor, a la tabla HL
+L 0xBB2A valor_de_voz_ya
+L 0xBB34 instrumento_psg  En el PSG un instrumento es una lista de efectos
+C 0xBB41 los instrumentos
+L 0xBB48 instrumento_sigue
+D 0xBB59 0xBB63 t_instrumento  Las cinco ordenes: final, volumen, vibrato, caida y temblor
+F 0xBB59 w5
+L 0xBB63 ins_volumen  Como sube y baja el volumen
+C 0xBB73 su curva, de tres bytes
+C 0xBB91 el volumen de salida, segun el de la voz
+L 0xBBB0 ins_vibrato
+C 0xBBB9 cuanto tarda
+C 0xBBC1 cada cuanto
+C 0xBBC9 y cuanto
+L 0xBBD2 ins_caida
+C 0xBBDB cada cuanto
+C 0xBBE3 y cuanto baja
+L 0xBBEC ins_temblor
+C 0xBBF5 cuanto tarda
+C 0xBBFD cada cuanto
+C 0xBC05 y cuanto
+L 0xBC0E sin_efectos  FF en los cuatro: esta voz no los lleva
+L 0xBC28 acaba  El final de la pista
+C 0xBC2B el efecto?
+C 0xBC33 ya no suena
+L 0xBC3B acaba_voz
+L 0xBC48 acaba_musica
+C 0xBC57 para pasar a la siguiente
+L 0xBC5A acaba_musica_voz
+L 0xBC67 calla_y_sigue
+L 0xBC6D calla_voz
+C 0xBC7B hay FM?
+C 0xBC84 la bateria no se calla
+C 0xBC8C el bit de sonar
+L 0xBC92 calla_psg
+C 0xBC95 solo hay tres
+C 0xBC98 su volumen
+L 0xBCA2 nota  La nota A en esta voz
+C 0xBCA2 la nota
+C 0xBCB2 hay FM?
+L 0xBCB8 nota_psg
+C 0xBCBB solo hay tres
+C 0xBCBE los efectos, desde el principio
+C 0xBCC7 los periodos
+C 0xBCD4 el byte bajo
+C 0xBCDA y el alto
+C 0xBCE0 apuntado, para el vibrato
+C 0xBCED su volumen
+L 0xBCEF psg_pon  El valor E en el registro A del PSG
+L 0xBCF7 efectos_otra_vez  Los que lleve, a su principio
+L 0xBD04 efectos_2
+L 0xBD11 efectos_3
+L 0xBD1E efectos_4
+L 0xBD2A nota_fm
+C 0xBD2D la voz 6 es la bateria
+C 0xBD37 la octava y la nota
+C 0xBD41 su frecuencia
+C 0xBD47 el byte bajo
+C 0xBD52 primero sin sonar
+C 0xBD59 y ahora sonando
+C 0xBD61 el instrumento, en el medio byte de arriba
+C 0xBD70 el volumen, al reves: 0 es lo mas fuerte
+L 0xBD8F golpe  Un golpe de bateria, segun la nota
+C 0xBD95 desde la 33
+D 0xBDA6 0xBDB0 t_golpes  Los cinco golpes
+F 0xBDA6 w5
+L 0xBDB0 golpe_bombo
+C 0xBDB8 el volumen del bombo
+L 0xBDBD golpe_caja
+C 0xBDCD el volumen de la caja
+L 0xBDD2 golpe_tom
+C 0xBDE2 el volumen del tom
+L 0xBDE7 golpe_plato
+C 0xBDF7 el volumen del plato
+L 0xBDFC golpe_charles
+L 0xBE00 golpe_charles_ya
+C 0xBE0C el volumen del charles
+L 0xBE11 volumen_golpe  El volumen al reves, en los dos medios bytes
+L 0xBE36 da_golpe  Apaga y enciende el bit de ese golpe
+L 0xBE4D efectos  Los de las voces que suenan en el PSG
+C 0xBE50 con FM, solo los de los efectos
+L 0xBE57 efectos_voz
+C 0xBE5D callada?
+L 0xBE6C efectos_voz_mas
+L 0xBE77 efectos_del_efecto
+L 0xBE82 efectos_del_efecto_voz
+L 0xBE97 efectos_del_efecto_mas
+L 0xBEA1 volumen_paso  La curva del volumen: subir hasta el tope, y bajar hasta cero
+L 0xBECB volumen_sube
+C 0xBED8 aun no toca
+C 0xBEEE ha llegado al tope?
+L 0xBEF6 volumen_baja
+L 0xBF19 volumen_pon  El volumen A, en el PSG
+L 0xBF2D vibrato_paso  El vibrato: espera, y va subiendo y bajando el tono
+L 0xBF51 vibrato_espera
+L 0xBF72 vibrato_baja
+C 0xBF8C el tono, uno mas bajo
+L 0xBFAF vibrato_sube
+C 0xBFC9 y uno mas alto
+L 0xBFEC caida_paso  La caida: el tono va cambiando siempre hacia el mismo lado
+L 0xC008 caida_ya
+L 0xC033 tono_pon  El periodo BC, en el PSG
+L 0xC047 temblor_paso  El temblor: el volumen, arriba y abajo
+L 0xC06B temblor_espera
+L 0xC08C temblor_baja
+L 0xC0B0 temblor_baja_ya
+L 0xC0CC temblor_sube
+C 0xC0E6 15 es lo maximo
+L 0xC0F1 temblor_sube_ya
+D 0xC10D 0xC1CD t_notas_fm  Para el FM: la octava y la nota, por cada una de las 96
+F 0xC10D 24
+D 0xC1CD 0xC1E5 t_frecuencias  Las doce frecuencias del FM
+F 0xC1CD w12
+D 0xC1E5 0xC2A5 t_periodos  Los 96 periodos del PSG
+F 0xC1E5 w12
+D 0xC2A5 0xC3A5 t_volumenes  El volumen que sale: una fila por el de la voz y una columna por el de la curva
+F 0xC2A5 16
+D 0xC3A5 0xC3C5 t_instrumentos  Donde esta cada uno de los dieciseis
+F 0xC3A5 w8
+D 0xC3C5 0xC3F5 t_curvas  Dieciseis curvas de volumen: tope, cada cuanto sube y cada cuanto baja
+F 0xC3C5 3
+D 0xC3F5 0xC4A5 instrumentos  Los dieciseis, iguales salvo el numero de su curva
+F 0xC3F5 11
+D 0xC4A5 0xC4A7 t_canciones  Solo hay una: C4A7
+F 0xC4A5 w1
+D 0xC4A7 0xC4F7 pitido  La unica cancion: el pitido de mover la mano, do, mi y sol en tres voces
+F 0xC4A7 3
+D 0xC4F7 0xC50A variables  Las del titulo, a cero en el fichero
+F 0xC4F7 19
+D 0xC50A 0xC80A relleno  Ceros: aqui no hay nada
+F 0xC50A 32
+L 0xA055 espera_cuadro_a055
+L 0xA072 esconde_sprites_a072
+L 0xA08B pon_registros_a08b
+L 0xA0B1 a_vram_a0b1
+L 0xA0E5 llena_a0e5
+L 0xA29F prepara_mandos_a29f
+L 0xA2BE mando_1_a2be
+L 0xA2C8 mando_1_a2c8
+L 0xA2E9 mando_2_a2e9
+L 0xA2F3 mando_2_a2f3
+L 0xA315 teclado_a315
+L 0xA320 teclado_a320
+L 0xA32B teclado_a32b
+L 0xA346 teclado_2_a346
+L 0xA34C teclado_2_a34c
+L 0xA357 teclado_2_a357
+L 0xA35D teclado_2_a35d
+L 0xA363 teclado_2_a363
+L 0xA369 teclado_2_a369
+L 0xA374 teclado_2_a374
+C 0xA000 sin interrupciones
+C 0xA002 no se usa
+C 0xA005 pasar sola a la siguiente
+C 0xA008 parpadea?
+C 0xA00C prepara mandos
+C 0xA011 FF: sin FM
+C 0xA014 SCREEN 2
+C 0xA019 SCRMOD
+C 0xA022 H.KEYI, los otros dos
+C 0xA02B H.KEYI
+C 0xA031 H.KEYI, los otros dos
+C 0xA034 limpia la memoria y se pone en H.TIMI
+C 0xA037 ya puede
+C 0xA03A la orden A, para la interrupcion
+C 0xA03D titulo
+C 0xA046 la copia de R#1
+C 0xA04D la copia de R#1
+C 0xA052 1, hasta que pasa un cuadro
+C 0xA055 1, hasta que pasa un cuadro
+C 0xA058 cero?
+C 0xA060 al chip de video
+C 0xA064 al chip de video
+C 0xA069 sin interrupciones
+C 0xA06D la direccion de escribir de la VRAM
+C 0xA070 32 veces
+C 0xA074 a la VRAM
+C 0xA076 a la VRAM
+C 0xA078 a la VRAM
+C 0xA07A a la VRAM
+C 0xA07E ya puede
+C 0xA082 la copia de R#1
+C 0xA0A7 BC veces el byte A desde la VRAM HL
+C 0xA0AB guarda los registros
+C 0xA0AD sin interrupciones
+C 0xA0AE la direccion de escribir de la VRAM
+C 0xA0B3 un byte
+C 0xA0B6 uno menos
+C 0xA0BB ya puede
+C 0xA0BC y los devuelve como estaban
+C 0xA0BF a la VRAM
+C 0xA0C4 una direccion
+C 0xA0C8 la columna
+C 0xA0CF sin interrupciones
+C 0xA0D1 la direccion de escribir de la VRAM
+C 0xA0D7 a la VRAM
+C 0xA0D9 ya puede
+C 0xA0DB guarda los registros
+C 0xA0DF sin interrupciones
+C 0xA0E1 la direccion de escribir de la VRAM
+C 0xA0E5 a la VRAM
+C 0xA0EC ya puede
+C 0xA0ED y los devuelve como estaban
+C 0xA0F3 al chip de video
+C 0xA0F7 al chip de video
+C 0xA0FA al chip de video
+C 0xA101 al chip de video
+C 0xA104 por 64
+C 0xA11D BC veces el byte A desde la VRAM HL
+C 0xA129 BC bytes desde DE a la VRAM HL
+C 0xA135 BC bytes desde DE a la VRAM HL
+C 0xA141 BC bytes desde DE a la VRAM HL
+C 0xA144 y sus colores
+C 0xA14D BC bytes desde DE a la VRAM HL
+C 0xA159 BC bytes desde DE a la VRAM HL
+C 0xA15C y sus colores
+C 0xA165 BC bytes desde DE a la VRAM HL
+C 0xA170 BC veces el byte A desde la VRAM HL
+C 0xA176 BC veces el byte A desde la VRAM HL
+C 0xA182 BC bytes desde DE a la VRAM HL
+C 0xA185 los 32 sprites, a la fila 200
+C 0xA18A la cuenta del parpadeo
+C 0xA18D parpadea?
+C 0xA190 pantalla si
+C 0xA193 el teclado o el mando 1
+C 0xA19A pantalla no
+C 0xA19D los 32 sprites, a la fila 200
+C 0xA1A9 BC bytes desde DE a la VRAM HL
+C 0xA1AC las letras del menu
+C 0xA1B5 BC bytes desde DE a la VRAM HL
+C 0xA1B8 las letras del menu
+C 0xA1C1 BC bytes desde DE a la VRAM HL
+C 0xA1C4 sin interrupciones
+C 0xA1CD BC veces el byte A desde la VRAM HL
+C 0xA1D0 ya puede
+C 0xA1D2 parpadea?
+C 0xA1D5 la pantalla, llena de la casilla FF, que esta vacia
+C 0xA1D8 pantalla si
+C 0xA1E0 lo que hay detras del call, hasta FF
+C 0xA1EF columna y fila, pegadas detras del call
+C 0xA1F4 lo que hay detras del call, hasta FF
+C 0xA201 columna y fila, pegadas detras del call
+C 0xA206 lo que hay detras del call, hasta FF
+C 0xA213 columna y fila, pegadas detras del call
+C 0xA218 lo que hay detras del call, hasta FF
+C 0xA225 columna y fila, pegadas detras del call
+C 0xA22A lo que hay detras del call, hasta FF
+C 0xA235 columna y fila, pegadas detras del call
+C 0xA23A lo que hay detras del call, hasta FF
+C 0xA244 columna y fila, pegadas detras del call
+C 0xA24F la orden A, para la interrupcion
+C 0xA252 pantalla no
+C 0xA255 la pantalla, llena de la casilla FF, que esta vacia
+C 0xA258 columna y fila, pegadas detras del call
+C 0xA25D lo que hay detras del call, hasta FF
+C 0xA26D pantalla si
+C 0xA270 sin interrupciones
+C 0xA277 H.KEYI
+C 0xA27D H.KEYI, los otros dos
+C 0xA280 ya puede
+C 0xA288 en dieciseis bits
+C 0xA28F guarda los registros
+C 0xA293 las teclas que cuentan solo al pulsarlas
+C 0xA29D 4 veces
+C 0xA2A3 y los devuelve como estaban
+C 0xA2A8 guarda los registros
+C 0xA2B6 el boton A
+C 0xA2C0 el boton A
+C 0xA2C9 lo que habia pulsado en el mando 1
+C 0xA2CC las teclas de la mascara, solo la vez que se pulsan
+C 0xA2CF y los devuelve como estaban
+C 0xA2D3 guarda los registros
+C 0xA2E1 el boton A
+C 0xA2EB el boton A
+C 0xA2F4 lo que habia pulsado en el mando 2
+C 0xA2F7 las teclas de la mascara, solo la vez que se pulsan
+C 0xA2FA y los devuelve como estaban
+C 0xA2FE guarda los registros
+C 0xA30C la fila A del teclado
+C 0xA317 la fila A del teclado
+C 0xA322 la fila A del teclado
+C 0xA32C lo que habia pulsado en el teclado
+C 0xA32F las teclas de la mascara, solo la vez que se pulsan
+C 0xA332 y los devuelve como estaban
+C 0xA336 guarda los registros
+C 0xA33D la fila A del teclado
+C 0xA34E la fila A del teclado
+C 0xA36B la fila A del teclado
+C 0xA375 lo que habia pulsado en el segundo teclado
+C 0xA378 las teclas de la mascara, solo la vez que se pulsan
+C 0xA37B y los devuelve como estaban
+C 0xA37F en dieciseis bits
+C 0xA382 por direccion
+C 0xA385 su sitio en la tabla
+C 0xA39B al reves
+C 0xA39F sin interrupciones
+C 0xA3AC boton mando
+C 0xA3AF los cursores y el espacio
+C 0xA3C1 boton y
+C 0xA3CC palanca mando
+C 0xA3CF los cursores y el espacio
+C 0xA3D6 de los cursores a la direccion
+C 0xA3DB el mando A
+C 0xA3DE del mando a la direccion, de 0 a 8
+C 0xA3E4 en dieciseis bits
+C 0xA3E6 su sitio en la tabla
+C 0xA3E9 sin interrupciones
+C 0xA3ED lee el registro A
+C 0xA3FD y su valor
+C 0xA3FF lee el registro 14
+C 0xA402 ya puede
+C 0xA404 sin interrupciones
+C 0xA40F ya puede
+C 0xA413 que registro del PSG
+C 0xA438 guarda los registros
+C 0xA43B la fila
+C 0xA447 en dieciseis bits
+C 0xA45D la casilla A en la VRAM HL
+C 0xA462 la casilla A en la VRAM HL
+C 0xA46A y los devuelve como estaban
+C 0xA479 una letra
+C 0xA482 la fila
+C 0xA487 la columna
+C 0xA498 una letra
+C 0xA4A1 la fila
+C 0xA4A6 la columna
+C 0xA4AF guarda los registros
+C 0xA4B5 la columna
+C 0xA4BB una letra
+C 0xA4BE el teclado o el mando 1
+C 0xA4D1 y los devuelve como estaban
+C 0xA4DC la columna
+C 0xA4E2 la orden A, para la interrupcion
+C 0xA4E6 borra la mano y la pinta en la fila del juego D
+C 0xA4EF la columna
+C 0xA4F5 la orden A, para la interrupcion
+C 0xA4F9 borra la mano y la pinta en la fila del juego D
+C 0xA500 una letra
+C 0xA503 la fila de cada juego en el menu
+C 0xA50E la columna
+C 0xA514 una letra
+C 0xB797 sin interrupciones
+C 0xB79E ya puede
+C 0xB7A1 sin interrupciones
+C 0xB7A2 la copia de R#1
+C 0xB7A9 la copia de R#1
+C 0xB7B0 ya puede
+C 0xB7B7 cero?
+C 0xB7BD cero?
+C 0xB7C1 ha acabado la cancion
+C 0xB7C4 que cancion es
+C 0xB7CE la orden que espera
+C 0xB7D5 "PUSH SPACE"
+C 0xB7DA sin interrupciones
+C 0xB7DB la copia de R#1
+C 0xB7E2 la copia de R#1
+C 0xB7E9 ya puede
+C 0xB7F8 y los devuelve como estaban
+C 0xB80C la cuenta del parpadeo
+C 0xB812 "PUSH SPACE", la fila de arriba
+C 0xB81E y la de abajo
+C 0xB865 guarda los registros
+C 0xB879 y los devuelve como estaban
+C 0xB87D guarda los registros
+C 0xB87F el canal del chip de esta voz
+C 0xB886 las copias de los registros
+C 0xB88B y los devuelve como estaban
+C 0xB897 la orden que espera
+C 0xB89B no se lee nunca
+C 0xB8A0 sin interrupciones
+C 0xB8A1 musica limpia
+C 0xB8A7 H.TIMI
+C 0xB8AC H.TIMI
+C 0xB8AF ya puede
+C 0xB8B1 las dos pistas
+C 0xB8BC copiado
+C 0xB8BF sin interrupciones
+C 0xB8C2 H.TIMI
+C 0xB8C5 ya puede
+C 0xB8C7 guarda los registros
+C 0xB8C9 la pista: 0, musica; 1, efecto
+C 0xB8CC en dieciseis bits
+C 0xB8CE por 2
+C 0xB8CF las dos pistas
+C 0xB8D4 una direccion
+C 0xB8DD y los devuelve como estaban
+C 0xB8E0 los canales
+C 0xB8E3 guarda los registros
+C 0xB8E5 la voz
+C 0xB8E9 en dieciseis bits
+C 0xB8ED y los devuelve como estaban
+C 0xB8F0 guarda los registros
+C 0xB8F3 la voz
+C 0xB8F6 en dieciseis bits
+C 0xB8F8 por 2
+C 0xB8FF y los devuelve como estaban
+C 0xB902 guarda los registros
+C 0xB904 la voz
+C 0xB908 en dieciseis bits
+C 0xB90C y los devuelve como estaban
+C 0xB90F guarda los registros
+C 0xB912 la voz
+C 0xB915 en dieciseis bits
+C 0xB917 por 2
+C 0xB91E y los devuelve como estaban
+C 0xB921 el byte de esta voz en la tabla HL
+C 0xB927 el byte de esta voz en la tabla HL
+C 0xB92E la orden que espera
+C 0xB934 musica paso
+C 0xB939 guarda los registros
+C 0xB947 cero?
+C 0xB94D cero?
+C 0xB950 donde empieza la cancion
+C 0xB953 las dos pistas
+C 0xB956 lo que suena: bit 0, el efecto; bit 1, la musica
+C 0xB95F la musica, en marcha
+C 0xB962 las voces de 0 a 6
+C 0xB965 avanza la del efecto y la de la musica
+C 0xB96B y los devuelve como estaban
+C 0xB970 lo que suena: bit 0, el efecto; bit 1, la musica
+C 0xB975 la pista: 0, musica; 1, efecto
+C 0xB978 el final de la pista
+C 0xB97D la pista: 0, musica; 1, efecto
+C 0xB980 el final de la pista
+C 0xB98A en dieciseis bits
+C 0xB98D por 2
+C 0xB992 una direccion
+C 0xB999 lo que suena: bit 0, el efecto; bit 1, la musica
+C 0xB9A3 lo que queda, en el efecto
+C 0xB9A9 el paso del efecto
+C 0xB9AE la voz
+C 0xB9B1 sin efectos y sin transportar
+C 0xB9B4 la voz
+C 0xB9BE que cancion es
+C 0xB9C3 en dieciseis bits
+C 0xB9C6 por 2
+C 0xB9CB una direccion
+C 0xB9D6 lo que suena: bit 0, el efecto; bit 1, la musica
+C 0xB9E0 lo que queda, en la musica
+C 0xB9E6 el paso de la musica
+C 0xB9EC FF?
+C 0xB9ED el FM, con bateria
+C 0xB9F1 volver a empezar al acabar
+C 0xB9F4 ha acabado la cancion
+C 0xB9FC la voz
+C 0xB9FF sin efectos y sin transportar
+C 0xBA02 la voz
+C 0xBA0C FF en los cuatro
+C 0xBA10 los semitonos
+C 0xBA13 guarda A en la tabla HL
+C 0xBA1A el valor E en el registro A del FM
+C 0xBA1E el registro de la bateria
+C 0xBA25 el valor E en el registro A del FM
+C 0xBA29 el valor E en el registro A del FM
+C 0xBA2C lo que suena: bit 0, el efecto; bit 1, la musica
+C 0xBA36 la pista: 0, musica; 1, efecto
+C 0xBA39 pista efecto
+C 0xBA40 lo que queda, en la musica
+C 0xBA43 el paso de la musica
+C 0xBA4A lo que queda, en la musica
+C 0xBA54 hasta que haya que esperar
+C 0xBA59 lo que queda, en la musica
+C 0xBA5D lo que queda, en el efecto
+C 0xBA60 el paso del efecto
+C 0xBA68 lo que queda, en el efecto
+C 0xBA6F la pista: 0, musica; 1, efecto
+C 0xBA72 hasta que haya que esperar
+C 0xBA77 lo que queda, en el efecto
+C 0xBA7B el byte siguiente de la pista
+C 0xBA80 el final de la pista
+C 0xBA8D la pista: 0, musica; 1, efecto
+C 0xBA96 la voz
+C 0xBA99 el byte siguiente de la pista
+C 0xBA9E calla y sigue
+C 0xBAA4 los semitonos
+C 0xBAAB la nota A en esta voz
+C 0xBABF en dieciseis bits
+C 0xBAC2 por 2
+C 0xBAC3 de la F3 a la FA
+C 0xBAC6 su sitio en la tabla
+C 0xBACB la voz y su valor, a la tabla HL
+C 0xBAE0 el byte siguiente de la pista
+C 0xBAF0 el paso de la musica
+C 0xBAF3 la pista: 0, musica; 1, efecto
+C 0xBAF6 cero?
+C 0xBAFB el byte siguiente de la pista
+C 0xBB00 el byte siguiente de la pista
+C 0xBB04 hasta que haya que esperar
+C 0xBB07 los instrumentos
+C 0xBB0A la voz y su valor, a la tabla HL
+C 0xBB0D la pista: 0, musica; 1, efecto
+C 0xBB10 cero?
+C 0xBB16 FF?
+C 0xBB19 hasta que haya que esperar
+C 0xBB1C el byte siguiente de la pista
+C 0xBB20 la pista: 0, musica; 1, efecto
+C 0xBB23 cero?
+C 0xBB2B la voz
+C 0xBB2E el byte siguiente de la pista
+C 0xBB31 guarda A en la tabla HL
+C 0xBB34 FF en los cuatro
+C 0xBB37 los instrumentos
+C 0xBB3A el byte de esta voz en la tabla HL
+C 0xBB3D en dieciseis bits
+C 0xBB40 por 2
+C 0xBB45 una direccion
+C 0xBB4B en dieciseis bits
+C 0xBB4E por 2
+C 0xBB4F las cinco ordenes
+C 0xBB52 su sitio en la tabla
+C 0xBB58 a su rutina
+C 0xBB64 por donde va el volumen
+C 0xBB67 guarda A en la tabla HL
+C 0xBB6C en dieciseis bits
+C 0xBB71 por 2
+C 0xBB7A los volumenes
+C 0xBB7D el byte de esta voz en la tabla HL
+C 0xBB80 el volumen mas alto
+C 0xBB83 guarda A en la tabla HL
+C 0xBB89 por 16
+C 0xBB96 el volumen de salida
+C 0xBB99 guarda A en la tabla HL
+C 0xBBA0 cada cuanto sube
+C 0xBBA3 guarda A en la tabla HL
+C 0xBBA8 cada cuanto baja
+C 0xBBAB guarda A en la tabla HL
+C 0xBBB1 por donde va el vibrato
+C 0xBBB4 guarda A en la tabla HL
+C 0xBBBC guarda A en la tabla HL
+C 0xBBC4 guarda A en la tabla HL
+C 0xBBCC guarda A en la tabla HL
+C 0xBBCF instrumento sigue
+C 0xBBD3 por donde va la caida
+C 0xBBD6 guarda A en la tabla HL
+C 0xBBDE guarda A en la tabla HL
+C 0xBBE6 guarda A en la tabla HL
+C 0xBBE9 instrumento sigue
+C 0xBBED por donde va el temblor
+C 0xBBF0 guarda A en la tabla HL
+C 0xBBF8 guarda A en la tabla HL
+C 0xBC00 guarda A en la tabla HL
+C 0xBC08 guarda A en la tabla HL
+C 0xBC0B instrumento sigue
+C 0xBC10 por donde va el volumen
+C 0xBC13 guarda A en la tabla HL
+C 0xBC16 por donde va el vibrato
+C 0xBC19 guarda A en la tabla HL
+C 0xBC1C por donde va la caida
+C 0xBC1F guarda A en la tabla HL
+C 0xBC22 por donde va el temblor
+C 0xBC25 guarda A en la tabla HL
+C 0xBC28 la pista: 0, musica; 1, efecto
+C 0xBC2F lo que suena: bit 0, el efecto; bit 1, la musica
+C 0xBC38 la voz
+C 0xBC3B calla voz
+C 0xBC3E la voz
+C 0xBC48 lo que suena: bit 0, el efecto; bit 1, la musica
+C 0xBC50 la musica, en marcha
+C 0xBC53 la voz
+C 0xBC5A calla voz
+C 0xBC5D la voz
+C 0xBC67 calla voz
+C 0xBC6A hasta que haya que esperar
+C 0xBC6F las voces calladas
+C 0xBC72 guarda A en la tabla HL
+C 0xBC75 la pista: 0, musica; 1, efecto
+C 0xBC78 cero?
+C 0xBC7E FF?
+C 0xBC81 el canal del chip de esta voz
+C 0xBC89 la copia del registro D
+C 0xBC8F el valor E en el registro D del FM, mas el canal; y una copia
+C 0xBC92 el canal del chip de esta voz
+C 0xBC9C que registro del PSG
+C 0xBC9F y su valor
+C 0xBCA6 las voces calladas
+C 0xBCA9 guarda A en la tabla HL
+C 0xBCAC la pista: 0, musica; 1, efecto
+C 0xBCAF cero?
+C 0xBCB5 FF?
+C 0xBCB8 el canal del chip de esta voz
+C 0xBCC1 la nota
+C 0xBCC4 en dieciseis bits
+C 0xBCC6 por 2
+C 0xBCCC el canal del chip de esta voz
+C 0xBCCF por 2
+C 0xBCDD los periodos
+C 0xBCE3 los volumenes
+C 0xBCE6 el byte de esta voz en la tabla HL
+C 0xBCEA el canal del chip de esta voz
+C 0xBCF0 que registro del PSG
+C 0xBCF3 y su valor
+C 0xBCF7 por donde va el volumen
+C 0xBCFA el byte de esta voz en la tabla HL
+C 0xBD01 guarda A en la tabla HL
+C 0xBD04 por donde va el vibrato
+C 0xBD07 el byte de esta voz en la tabla HL
+C 0xBD0E guarda A en la tabla HL
+C 0xBD11 por donde va la caida
+C 0xBD14 el byte de esta voz en la tabla HL
+C 0xBD1B guarda A en la tabla HL
+C 0xBD1E por donde va el temblor
+C 0xBD21 el byte de esta voz en la tabla HL
+C 0xBD27 guarda A en la tabla HL
+C 0xBD2A el canal del chip de esta voz
+C 0xBD31 la nota
+C 0xBD34 en dieciseis bits
+C 0xBD36 por 2
+C 0xBD3E en dieciseis bits
+C 0xBD40 por 2
+C 0xBD4A el valor E en el registro D del FM, mas el canal; y una copia
+C 0xBD4E por 2
+C 0xBD55 el valor E en el registro D del FM, mas el canal; y una copia
+C 0xBD5E el valor E en el registro D del FM, mas el canal; y una copia
+C 0xBD64 el byte de esta voz en la tabla HL
+C 0xBD67 por 16
+C 0xBD73 el byte de esta voz en la tabla HL
+C 0xBD77 lo que se suma al volumen
+C 0xBD7A el byte de esta voz en la tabla HL
+C 0xBD82 guarda A en la tabla HL
+C 0xBD8C el valor E en el registro D del FM, mas el canal; y una copia
+C 0xBD8F el volumen al reves, en los dos medios bytes
+C 0xBD92 la nota
+C 0xBD99 en dieciseis bits
+C 0xBD9C por 2
+C 0xBD9D los cinco golpes
+C 0xBDA0 su sitio en la tabla
+C 0xBDA5 a su rutina
+C 0xBDB4 apaga y enciende el bit de ese golpe
+C 0xBDBA el valor E en el registro A del FM
+C 0xBDC1 apaga y enciende el bit de ese golpe
+C 0xBDC4 los volumenes de la bateria
+C 0xBDCF el valor E en el registro A del FM
+C 0xBDD6 apaga y enciende el bit de ese golpe
+C 0xBDD9 los volumenes de la bateria
+C 0xBDE4 el valor E en el registro A del FM
+C 0xBDEB apaga y enciende el bit de ese golpe
+C 0xBDEE los volumenes de la bateria
+C 0xBDF9 el valor E en el registro A del FM
+C 0xBE00 apaga y enciende el bit de ese golpe
+C 0xBE03 los volumenes de la bateria
+C 0xBE0E el valor E en el registro A del FM
+C 0xBE11 los volumenes
+C 0xBE14 el byte de esta voz en la tabla HL
+C 0xBE18 lo que se suma al volumen
+C 0xBE1B el byte de esta voz en la tabla HL
+C 0xBE23 guarda A en la tabla HL
+C 0xBE2C por 16
+C 0xBE36 el registro de la bateria
+C 0xBE41 el valor E en el registro A del FM
+C 0xBE4A el valor E en el registro A del FM
+C 0xBE4D FF: sin FM
+C 0xBE54 la voz
+C 0xBE57 las voces calladas
+C 0xBE5A el byte de esta voz en la tabla HL
+C 0xBE60 la curva del volumen
+C 0xBE63 el vibrato
+C 0xBE66 la caida
+C 0xBE69 el temblor
+C 0xBE6C la voz
+C 0xBE77 lo que suena: bit 0, el efecto; bit 1, la musica
+C 0xBE7F la voz
+C 0xBE82 las voces calladas
+C 0xBE85 el byte de esta voz en la tabla HL
+C 0xBE8B la curva del volumen
+C 0xBE8E el vibrato
+C 0xBE91 la caida
+C 0xBE94 el temblor
+C 0xBE97 la voz
+C 0xBEA1 por donde va el volumen
+C 0xBEA4 el byte de esta voz en la tabla HL
+C 0xBEA7 la primera parte?
+C 0xBEAB la segunda?
+C 0xBEAF el volumen de salida
+C 0xBEB2 el byte de esta voz en la tabla HL
+C 0xBEB5 los volumenes
+C 0xBEB8 guarda A en la tabla HL
+C 0xBEBB el volumen A, en el PSG
+C 0xBEBE por donde va el volumen
+C 0xBEC1 uno mas
+C 0xBEC5 la cuenta del volumen
+C 0xBEC8 guarda A en la tabla HL
+C 0xBECB cada cuanto sube
+C 0xBECE el byte de esta voz en la tabla HL
+C 0xBED2 la cuenta del volumen
+C 0xBED5 uno mas
+C 0xBEDB guarda A en la tabla HL
+C 0xBEDE los volumenes
+C 0xBEE1 uno mas
+C 0xBEE5 el volumen A, en el PSG
+C 0xBEE8 el volumen mas alto
+C 0xBEEB el byte de esta voz en la tabla HL
+C 0xBEF0 por donde va el volumen
+C 0xBEF3 uno mas
+C 0xBEF6 cada cuanto baja
+C 0xBEF9 el byte de esta voz en la tabla HL
+C 0xBEFD la cuenta del volumen
+C 0xBF00 el byte de esta voz en la tabla HL
+C 0xBF04 guarda A en la tabla HL
+C 0xBF0A guarda A en la tabla HL
+C 0xBF0D los volumenes
+C 0xBF10 el byte de esta voz en la tabla HL
+C 0xBF16 guarda A en la tabla HL
+C 0xBF19 guarda los registros
+C 0xBF1F el canal del chip de esta voz
+C 0xBF24 que registro del PSG
+C 0xBF27 y su valor
+C 0xBF29 y los devuelve como estaban
+C 0xBF2D por donde va el vibrato
+C 0xBF30 el byte de esta voz en la tabla HL
+C 0xBF33 la primera parte?
+C 0xBF37 la segunda?
+C 0xBF3B la tercera?
+C 0xBF3F lo que tarda el vibrato
+C 0xBF42 el byte de esta voz en la tabla HL
+C 0xBF45 la cuenta del vibrato
+C 0xBF48 guarda A en la tabla HL
+C 0xBF4B por donde va el vibrato
+C 0xBF4E uno mas
+C 0xBF51 la cuenta del vibrato
+C 0xBF54 uno menos
+C 0xBF59 por donde va el vibrato
+C 0xBF5C uno mas
+C 0xBF5F cada cuanto, el vibrato
+C 0xBF62 el byte de esta voz en la tabla HL
+C 0xBF65 la cuenta del vibrato
+C 0xBF68 guarda A en la tabla HL
+C 0xBF6C los pasos dados
+C 0xBF6F guarda A en la tabla HL
+C 0xBF72 la cuenta del vibrato
+C 0xBF75 uno menos
+C 0xBF7A cada cuanto, el vibrato
+C 0xBF7D el byte de esta voz en la tabla HL
+C 0xBF80 la cuenta del vibrato
+C 0xBF83 guarda A en la tabla HL
+C 0xBF86 los periodos
+C 0xBF89 los dos bytes de esta voz en la tabla HL
+C 0xBF8D guarda BC en la tabla HL
+C 0xBF90 el periodo BC, en el PSG
+C 0xBF93 los pasos dados
+C 0xBF96 uno mas
+C 0xBF9A cuantos pasos, el vibrato
+C 0xBF9D el byte de esta voz en la tabla HL
+C 0xBFA3 los pasos dados
+C 0xBFA6 guarda A en la tabla HL
+C 0xBFA9 por donde va el vibrato
+C 0xBFAC uno mas
+C 0xBFAF la cuenta del vibrato
+C 0xBFB2 uno menos
+C 0xBFB7 cada cuanto, el vibrato
+C 0xBFBA el byte de esta voz en la tabla HL
+C 0xBFBD la cuenta del vibrato
+C 0xBFC0 guarda A en la tabla HL
+C 0xBFC3 los periodos
+C 0xBFC6 los dos bytes de esta voz en la tabla HL
+C 0xBFCA guarda BC en la tabla HL
+C 0xBFCD el periodo BC, en el PSG
+C 0xBFD0 los pasos dados
+C 0xBFD3 uno mas
+C 0xBFD7 cuantos pasos, el vibrato
+C 0xBFDA el byte de esta voz en la tabla HL
+C 0xBFE0 los pasos dados
+C 0xBFE3 guarda A en la tabla HL
+C 0xBFE6 por donde va el vibrato
+C 0xBFE9 uno menos
+C 0xBFEC por donde va la caida
+C 0xBFEF el byte de esta voz en la tabla HL
+C 0xBFF2 la primera parte?
+C 0xBFF6 cada cuanto, la caida
+C 0xBFF9 el byte de esta voz en la tabla HL
+C 0xBFFC la cuenta de la caida
+C 0xBFFF guarda A en la tabla HL
+C 0xC002 por donde va la caida
+C 0xC005 uno mas
+C 0xC008 la cuenta de la caida
+C 0xC00B uno menos
+C 0xC010 cada cuanto, la caida
+C 0xC013 el byte de esta voz en la tabla HL
+C 0xC016 la cuenta de la caida
+C 0xC019 guarda A en la tabla HL
+C 0xC01C cuanto cae
+C 0xC01F el byte de esta voz en la tabla HL
+C 0xC022 los periodos
+C 0xC025 los dos bytes de esta voz en la tabla HL
+C 0xC028 con el signo cambiado
+C 0xC030 guarda BC en la tabla HL
+C 0xC033 el canal del chip de esta voz
+C 0xC036 por 2
+C 0xC039 que registro del PSG
+C 0xC03C y su valor
+C 0xC041 que registro del PSG
+C 0xC044 y su valor
+C 0xC047 por donde va el temblor
+C 0xC04A el byte de esta voz en la tabla HL
+C 0xC04D la primera parte?
+C 0xC051 la segunda?
+C 0xC055 la tercera?
+C 0xC059 lo que tarda el temblor
+C 0xC05C el byte de esta voz en la tabla HL
+C 0xC05F la cuenta del temblor
+C 0xC062 guarda A en la tabla HL
+C 0xC065 por donde va el temblor
+C 0xC068 uno mas
+C 0xC06B la cuenta del temblor
+C 0xC06E uno menos
+C 0xC073 por donde va el temblor
+C 0xC076 uno mas
+C 0xC079 cada cuanto, el temblor
+C 0xC07C el byte de esta voz en la tabla HL
+C 0xC07F la cuenta del temblor
+C 0xC082 guarda A en la tabla HL
+C 0xC086 los pasos dados
+C 0xC089 guarda A en la tabla HL
+C 0xC08C la cuenta del temblor
+C 0xC08F uno menos
+C 0xC094 cada cuanto, el temblor
+C 0xC097 el byte de esta voz en la tabla HL
+C 0xC09A la cuenta del temblor
+C 0xC09D guarda A en la tabla HL
+C 0xC0A0 los volumenes
+C 0xC0A3 el byte de esta voz en la tabla HL
+C 0xC0AA guarda A en la tabla HL
+C 0xC0AD el volumen A, en el PSG
+C 0xC0B0 los pasos dados
+C 0xC0B3 uno mas
+C 0xC0B7 cuantos pasos, el temblor
+C 0xC0BA el byte de esta voz en la tabla HL
+C 0xC0C0 los pasos dados
+C 0xC0C3 guarda A en la tabla HL
+C 0xC0C6 por donde va el temblor
+C 0xC0C9 uno mas
+C 0xC0CC la cuenta del temblor
+C 0xC0CF uno menos
+C 0xC0D4 cada cuanto, el temblor
+C 0xC0D7 el byte de esta voz en la tabla HL
+C 0xC0DA la cuenta del temblor
+C 0xC0DD guarda A en la tabla HL
+C 0xC0E0 los volumenes
+C 0xC0E3 el byte de esta voz en la tabla HL
+C 0xC0EB guarda A en la tabla HL
+C 0xC0EE el volumen A, en el PSG
+C 0xC0F1 los pasos dados
+C 0xC0F4 uno mas
+C 0xC0F8 cuantos pasos, el temblor
+C 0xC0FB el byte de esta voz en la tabla HL
+C 0xC101 los pasos dados
+C 0xC104 guarda A en la tabla HL
+C 0xC107 por donde va el temblor
+C 0xC10A uno menos

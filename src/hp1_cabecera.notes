@@ -1,0 +1,3 @@
+B 0x8FF9 ===== LA CABECERA DE HP1.BIN =====
+D 0x8FF9 0x9000 cabecera  FE: para BLOAD. De 9000 a D07C, y se ejecuta en D000
+F 0x8FF9 1,w3

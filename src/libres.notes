@@ -1,0 +1,48 @@
+B 0x0000 ===== LOS CLUSTERES LIBRES QUE TIENEN ALGO =====
+B 0x0000 Del 128 al 714 estan a E5, como los dejo el formateo.
+D 0x0000 0x0400 c_97  Cluster 97. Un AUTOEXEC.BAS en texto, de los ultimos: ya reintenta la carga. Detras, restos de BILL.BAK
+F 0x0000 16
+D 0x0400 0x0800 c_106  Cluster 106. Un AUTOEXEC.BAS en texto, el mas viejo de los que quedan enteros
+F 0x0400 16
+D 0x0800 0x0C00 c_107  Cluster 107. El TITLE.BIN mas viejo, de 0xC00: 530 bytes mas corto antes de los dibujos. Los trozos anteriores los piso EDDY2.BIN
+F 0x0800 16
+D 0x0C00 0x1000 c_108  Cluster 108. El TITLE.BIN mas viejo, de 0x1000: 530 bytes mas corto antes de los dibujos. Los trozos anteriores los piso EDDY2.BIN
+F 0x0C00 16
+D 0x1000 0x1400 c_109  Cluster 109. El TITLE.BIN mas viejo, de 0x1400: 530 bytes mas corto antes de los dibujos. Los trozos anteriores los piso EDDY2.BIN
+F 0x1000 16
+D 0x1400 0x1800 c_110  Cluster 110. El TITLE.BIN mas viejo, de 0x1800: 530 bytes mas corto antes de los dibujos. Los trozos anteriores los piso EDDY2.BIN
+F 0x1400 16
+D 0x1800 0x1C00 c_111  Cluster 111. El TITLE.BIN mas viejo, de 0x1C00: 530 bytes mas corto antes de los dibujos. Los trozos anteriores los piso EDDY2.BIN
+F 0x1800 16
+D 0x1C00 0x2000 c_112  Cluster 112. El TITLE.BIN mas viejo, de 0x2000: 530 bytes mas corto antes de los dibujos. Los trozos anteriores los piso EDDY2.BIN
+F 0x1C00 16
+D 0x2000 0x2400 c_113  Cluster 113. Ceros, y medio sector de un HP2.BIN
+F 0x2000 16
+D 0x2400 0x2800 c_114  Cluster 114. El TITLE.BIN anterior, entero, de 0x0
+F 0x2400 16
+D 0x2800 0x2C00 c_115  Cluster 115. El TITLE.BIN anterior, entero, de 0x400
+F 0x2800 16
+D 0x2C00 0x3000 c_116  Cluster 116. El TITLE.BIN anterior, entero, de 0x800
+F 0x2C00 16
+D 0x3000 0x3400 c_117  Cluster 117. El TITLE.BIN anterior, entero, de 0xC00
+F 0x3000 16
+D 0x3400 0x3800 c_118  Cluster 118. El TITLE.BIN anterior, entero, de 0x1000
+F 0x3400 16
+D 0x3800 0x3C00 c_119  Cluster 119. El TITLE.BIN anterior, entero, de 0x1400
+F 0x3800 16
+D 0x3C00 0x4000 c_120  Cluster 120. El TITLE.BIN anterior, entero, de 0x1800
+F 0x3C00 16
+D 0x4000 0x4400 c_121  Cluster 121. El TITLE.BIN anterior, entero, de 0x1C00
+F 0x4000 16
+D 0x4400 0x4800 c_122  Cluster 122. El TITLE.BIN anterior, entero, de 0x2000
+F 0x4400 16
+D 0x4800 0x4C00 c_123  Cluster 123. El TITLE.BIN anterior, entero, de 0x2400
+F 0x4800 16
+D 0x4C00 0x5000 c_124  Cluster 124. El final de ese TITLE.BIN, que acaba en el byte 5; a E5, y medio sector de un HP2.BIN
+F 0x4C00 16
+D 0x5000 0x5400 c_125  Cluster 125. El HP2.BIN de siempre, de 0x3800
+F 0x5000 16
+D 0x5400 0x5800 c_126  Cluster 126. El HP2.BIN de siempre, de 0x3C00
+F 0x5400 16
+D 0x5800 0x5C00 c_127  Cluster 127. Lo que habia detras de ese HP2.BIN: la memoria del PC, con su directorio raiz
+F 0x5800 16

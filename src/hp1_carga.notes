@@ -1,0 +1,35 @@
+B 0xD000 ===== EL CARGADOR =====
+B 0xD000 Los ultimos bytes del fichero. BLOAD deja 16 KB en 0x9000 y ejecuta esto: busca una ranura con RAM en 0x4000 y los pone ahi, donde los veria un cartucho.
+L 0xD000 busca_ram  Las cuatro ranuras, y las subranuras de las que tengan
+C 0xD000 cuatro ranuras, desde la 0
+C 0xD003 EXPTBL: con el bit 7, dividida en subranuras
+L 0xD006 ranura
+C 0xD008 esta dividida
+C 0xD00B hay RAM en 0x4000?
+C 0xD00E si
+L 0xD012 subranuras
+C 0xD013 el bit 7: ranura dividida
+C 0xD016 cuatro subranuras
+L 0xD019 subranura
+C 0xD019 hay RAM en 0x4000?
+C 0xD01F la siguiente
+L 0xD025 ranura_mas
+C 0xD029 sin RAM: se vuelve sin mas
+L 0xD02A encontrada
+C 0xD02B cual es, para HP2.BIN
+C 0xD02E la RAM, en 0x4000
+C 0xD034 los 16 KB
+C 0xD037 a su sitio
+C 0xD03D copiados
+C 0xD03F la ranura 0, otra vez en 0x4000: es el BASIC
+C 0xD048 y sin `ret`: entra en la rutina de abajo, que no estropea nada y vuelve al BASIC
+L 0xD049 hay_ram  Z si en la ranura C hay RAM en 0x4000: cambia un byte y lo vuelve a poner
+C 0xD04D lo que hay
+C 0xD050 al reves
+C 0xD053 escrito
+C 0xD056 y leido otra vez
+C 0xD05A es lo mismo?
+C 0xD05D como estaba
+L 0xD068 lee  El byte de 0x4000 de la ranura C
+L 0xD072 escribe  E, en 0x4000 de la ranura C
+D 0xD07C 0xD07D final  Un byte de mas

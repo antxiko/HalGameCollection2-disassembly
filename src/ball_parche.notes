@@ -1,0 +1,11 @@
+B 0xC000 ===== EL PARCHE DE ROLLER BALL =====
+B 0xC000 Los 57 ultimos bytes de BALL.BIN. En el cartucho, 0x89EE es `exx`, `ld (0CCA3h),de`; aqui son `jp C000`, y de aqui se vuelve ya con el `ret`. Hace lo mismo y ademas repone 32 bytes del programa: los dibujos de los flippers (0xA1AA). `mueve_flippers` (0x9075) usa 0xCCA3 de puntero, y al pintar el flipper izquierdo lo deja apuntando ahi; la postura del derecho se escribe encima. En la ROM no pasa nada; en la RAM los estropea.
+L 0xC000 parche  Lo que quitaron de 0x89EE, y los dibujos de los flippers, como nuevos
+C 0xC000 lo que habia en 0x89EE: por donde ha quedado el puntero
+C 0xC006 guarda los registros
+C 0xC009 los 32 bytes buenos
+C 0xC00C 0xA1A9: el ultimo byte de un salto, y los dibujos
+C 0xC014 y los devuelve como estaban
+D 0xC018 0xC038 flippers  Lo que tiene que haber de 0xA1A9 a 0xA1C8: un 0 y las casillas de los flippers
+F 0xC018 1,6
+D 0xC038 0xC039 ultimo  Un byte de mas
